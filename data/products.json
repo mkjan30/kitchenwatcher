@@ -1686,5 +1686,736 @@
     ],
     "last_price_cents": null,
     "tested_on": null
+  },
+  {
+    "id": "oxo-nonstick-pro-10",
+    "name": "OXO Good Grips Non-Stick Pro 10-inch Open Frypan",
+    "brand": "OXO",
+    "category": "nonstick-pans",
+    "asin": "B00PCI71TS",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B00PCI71TS"
+      }
+    ],
+    "price_seen_cents": 6000,
+    "sources": [
+      "https://www.reviewed.com/home-outdoors/best-right-now/the-best-nonstick-pans",
+      "https://www.seriouseats.com/best-nonstick-skillets-6746059",
+      "https://www.americastestkitchen.com/equipment-reviews/2699-the-best-ceramic-nonstick-skillets"
+    ],
+    "complaints": [
+      "Not induction-compatible (Reviewed; ATK lists the 12-inch Enhanced Series as not induction-compatible)",
+      "Coating identity unclear: Reviewed calls it three-layer PTFE, Serious Eats links the same ASIN as 'OXO Enhanced Ceramic'",
+      "Oven-safe limit stated as 430°F by Serious Eats vs 600°F by ATK for the 12-inch Enhanced Series; confirm on the OXO page"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "greenpan-valencia-pro-12",
+    "name": "GreenPan Valencia Pro Hard Anodized Ceramic Nonstick Frypan, 12-inch (CC002679-001)",
+    "brand": "GreenPan",
+    "category": "nonstick-pans",
+    "asin": "B07YT3X21D",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B07YT3X21D"
+      }
+    ],
+    "price_seen_cents": 10000,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/2699-the-best-ceramic-nonstick-skillets",
+      "https://www.reviewed.com/home-outdoors/best-right-now/the-best-nonstick-pans",
+      "https://www.greenpan.us/pages/care-use"
+    ],
+    "complaints": [
+      "Runs hotter than ATK's favorite PTFE skillet, so heat or time may need adjusting (ATK)",
+      "Ceramic coatings are brittle and lose release over time (ATK general finding); GreenPan says overheating with oil causes carbonized sticky spots",
+      "GreenPan calls pans dishwasher safe but recommends hand washing to extend coating life"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "all-clad-stainless-nonstick-12",
+    "name": "All-Clad D3 Stainless Nonstick Fry Pan, 12-inch (4112 NS R2)",
+    "brand": "All-Clad",
+    "category": "nonstick-pans",
+    "asin": "B004T6PS2G",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B004T6PS2G"
+      }
+    ],
+    "price_seen_cents": 18000,
+    "sources": [
+      "https://www.americastestkitchen.com/cookscountry/equipment_reviews/2116-12-inch-nonstick-skillets",
+      "https://www.reviewed.com/home-outdoors/best-right-now/the-best-nonstick-pans"
+    ],
+    "complaints": [
+      "Handle less comfortable for some testers (ATK)",
+      "Expensive for a pan with a coating that wears out (ATK: all PTFE coatings eventually wear out); heavy (Reviewed)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "hexclad-hybrid-12",
+    "name": "HexClad Hybrid Fry Pan, 12-inch",
+    "brand": "HexClad",
+    "category": "nonstick-pans",
+    "asin": null,
+    "merchants": [],
+    "price_seen_cents": 17900,
+    "sources": [
+      "https://www.seriouseats.com/best-nonstick-skillets-6746059",
+      "https://www.americastestkitchen.com/cookscountry/equipment_reviews/2116-12-inch-nonstick-skillets",
+      "https://hexclad.com/products/12-hexclad-pan"
+    ],
+    "complaints": [
+      "ATK rated it Not Recommended: eggs stuck even with oil; the raised stainless hexagons interrupt the coating",
+      "Serious Eats named it Best Hybrid and says editors have used theirs for years without marked wear; sources disagree",
+      "Coating description: HexClad now markets a 'TerraBond' ceramic nonstick as PFAS-free; earlier versions' coating not verified from a primary source"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "caraway-fry-pan",
+    "name": "Caraway Fry Pan (10.5-inch ceramic nonstick)",
+    "brand": "Caraway",
+    "category": "nonstick-pans",
+    "asin": "B0BGYB1WXP",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B0BGYB1WXP"
+      }
+    ],
+    "price_seen_cents": 9700,
+    "sources": [
+      "https://www.consumerreports.org/home-garden/cookware/best-frying-pans-of-the-year-a7222946160/",
+      "https://www.americastestkitchen.com/equipment-reviews/2699-the-best-ceramic-nonstick-skillets",
+      "https://www.reviewed.com/home-outdoors/best-right-now/the-best-nonstick-pans"
+    ],
+    "complaints": [
+      "ATK rated it Not Recommended: released 36 of 50 eggs on the second round after releasing 50 at the start",
+      "Consumer Reports named it Best Nonstick Frying Pan (ceramic coating held up in its steel-wool durability test); sources disagree",
+      "Heavy and expensive (Reviewed)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "le-creuset-essential-ceramic-fry-pan",
+    "name": "Le Creuset Essential Non-Stick Ceramic Fry Pan",
+    "brand": "Le Creuset",
+    "category": "nonstick-pans",
+    "asin": null,
+    "merchants": [],
+    "price_seen_cents": 12500,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/2699-the-best-ceramic-nonstick-skillets",
+      "https://www.seriouseats.com/best-nonstick-skillets-6746059"
+    ],
+    "complaints": [
+      "Sizes differ between recommenders: ATK tested the 9-inch (ASIN B0D2J5XQN2), Serious Eats links a 'Shallow Frying Pan' (ASIN B0D2J8FYMH); size not confirmed",
+      "Expensive for a ceramic coating that both ATK and Serious Eats say will wear out"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "le-creuset-signature-skillet-10",
+    "name": "Le Creuset Signature 10¼-inch Iron Handle Skillet, enameled cast iron (LS2024-2659)",
+    "brand": "Le Creuset",
+    "category": "cast-iron-skillets",
+    "asin": "B009ZML3UK",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B009ZML3UK"
+      }
+    ],
+    "price_seen_cents": 24000,
+    "sources": [
+      "https://www.americastestkitchen.com/cooksillustrated/equipment_reviews/2706-the-best-enameled-cast-iron-skillets",
+      "https://www.seriouseats.com/best-cast-iron-skillet",
+      "https://www.tomsguide.com/best-picks/best-cast-iron-skillets",
+      "https://www.lodgecastiron.com/pages/cleaning-care-enameled-cast-iron"
+    ],
+    "complaints": [
+      "Expensive: $240 list (ATK) vs about $25–35 for a Lodge",
+      "Short handle heats up with prolonged use (Tom's Guide)",
+      "Enamel can chip; abrasives and metal utensils can damage it (Tom's Guide, ATK enameled care section)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "lodge-l10sk3",
+    "name": "Lodge 12-inch Cast Iron Skillet (L10SK3)",
+    "brand": "Lodge",
+    "category": "cast-iron-skillets",
+    "asin": "B00G2XGC88",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B00G2XGC88"
+      }
+    ],
+    "price_seen_cents": 3500,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/2338-cast-iron-skillets",
+      "https://www.seriouseats.com/best-cast-iron-skillet",
+      "https://www.tomsguide.com/best-picks/best-cast-iron-skillets",
+      "https://www.lodgecastiron.com/pages/how-to-clean",
+      "https://www.lodgecastiron.com/pages/cleaning-and-care-cast-iron-restore-and-season-rusty-cast-iron"
+    ],
+    "complaints": [
+      "Heavy: 8 lb ¾ oz (ATK), 7.89 lb (Tom's Guide)",
+      "Rougher surface than artisan pans at first; the 10.25-inch L8SK3 let some eggs stick in ATK's test",
+      "First heatings gave off an asphalt-like smell and smoke (Serious Eats, 10.25-inch)",
+      "Price conflict on ATK's own page: '$35 $29 at Amazon' vs 'about $44' in the text"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "staub-traditional-deep-skillet-11",
+    "name": "Staub 11-inch Traditional Deep Skillet, enameled cast iron (12322887)",
+    "brand": "Staub",
+    "category": "cast-iron-skillets",
+    "asin": "B084D34JRT",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B084D34JRT"
+      }
+    ],
+    "price_seen_cents": 18000,
+    "sources": [
+      "https://www.tomsguide.com/best-picks/best-cast-iron-skillets",
+      "https://www.americastestkitchen.com/cooksillustrated/equipment_reviews/2706-the-best-enameled-cast-iron-skillets"
+    ],
+    "complaints": [
+      "Tiny, slick helper handle: a tester dropped the hot pan onto an oven door (ATK)",
+      "Heaviest pan in Tom's Guide's guide and slow to preheat",
+      "Staub does not recommend the dishwasher (Tom's Guide)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "field-company-no-8",
+    "name": "Field Company No. 8 Cast Iron Skillet (10.25-inch)",
+    "brand": "Field Company",
+    "category": "cast-iron-skillets",
+    "asin": "B0C62Z1MTW",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B0C62Z1MTW"
+      }
+    ],
+    "price_seen_cents": 16500,
+    "sources": [
+      "https://www.seriouseats.com/best-cast-iron-skillet",
+      "https://www.americastestkitchen.com/equipment-reviews/2338-cast-iron-skillets"
+    ],
+    "complaints": [
+      "Light pan can spin and wobble when heated empty on a glass-top stove (Serious Eats)",
+      "Pricey at $165 (Serious Eats)",
+      "ATK's No. 10 ran a little hot and browned slightly less evenly"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "tramontina-enameled-skillet-12",
+    "name": "Tramontina 12-inch Enameled Cast-Iron Series 1000 Covered Skillet (80131068)",
+    "brand": "Tramontina",
+    "category": "cast-iron-skillets",
+    "asin": "B009HBJHIE",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B009HBJHIE"
+      }
+    ],
+    "price_seen_cents": 11600,
+    "sources": [
+      "https://www.consumerreports.org/home-garden/cookware/best-frying-pans-of-the-year-a7222946160/",
+      "https://www.americastestkitchen.com/cooksillustrated/equipment_reviews/2706-the-best-enameled-cast-iron-skillets"
+    ],
+    "complaints": [
+      "Mediocre cooking-evenness score (Consumer Reports)",
+      "Heavy: 7.75 lb pan only, 13.45 lb with lid; rough interior snagged lint (ATK)",
+      "Lower oven limit than most enameled pans: 450°F (ATK)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "victoria-skl-212",
+    "name": "Victoria 12-inch Cast Iron Skillet (SKL-212)",
+    "brand": "Victoria",
+    "category": "cast-iron-skillets",
+    "asin": "B01726HD72",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B01726HD72"
+      }
+    ],
+    "price_seen_cents": 3700,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/2338-cast-iron-skillets",
+      "https://www.seriouseats.com/best-cast-iron-skillet"
+    ],
+    "complaints": [
+      "Seasoning 'backslid' during testing and cornbread stuck (ATK)",
+      "Serious Eats' Best Budget pick is the 10-inch (ASIN B01726HDY0), a different size; Tom's Guide's Victoria Signature is a different line"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "le-creuset-tri-ply-12",
+    "name": "Le Creuset Tri-Ply Stainless Steel 12-inch Fry Pan (SSP2000-30)",
+    "brand": "Le Creuset",
+    "category": "stainless-steel-skillets",
+    "asin": "B00I9B3GA8",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B00I9B3GA8"
+      }
+    ],
+    "price_seen_cents": 20500,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/1944",
+      "https://www.seriouseats.com/best-stainless-steel-skillets"
+    ],
+    "complaints": [
+      "Slippery handle; cooking sometimes uneven (ATK)",
+      "Dented more and warped slightly in ATK's abuse test",
+      "Black spots were difficult to remove (ATK)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "all-clad-d3-12",
+    "name": "All-Clad D3 Stainless 12-inch Fry Pan with Lid (41126)",
+    "brand": "All-Clad",
+    "category": "stainless-steel-skillets",
+    "asin": "B00FUF5K8W",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B00FUF5K8W"
+      }
+    ],
+    "price_seen_cents": 15000,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/1944",
+      "https://www.seriouseats.com/best-stainless-steel-skillets"
+    ],
+    "complaints": [
+      "Grooved handle divides testers: some dislike the indent (Serious Eats), ATK says it stops the pan rotating in the hand",
+      "Serious Eats ranked Made In above it; ATK ranked it first; sources disagree on order, not on quality"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "made-in-stainless-12",
+    "name": "Made In 12-inch Stainless Clad Frying Pan (COOK-12-FRY-SS)",
+    "brand": "Made In",
+    "category": "stainless-steel-skillets",
+    "asin": "B09S158K61",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B09S158K61"
+      }
+    ],
+    "price_seen_cents": 14900,
+    "sources": [
+      "https://www.seriouseats.com/best-stainless-steel-skillets",
+      "https://www.americastestkitchen.com/equipment-reviews/1944",
+      "https://madeincookware.com/blogs/cooking-with-stainless-steel"
+    ],
+    "complaints": [
+      "ATK: bottom doesn't sit flat and it warped more in testing; not ideal for induction or glass-top stoves (Recommended with Reservations)",
+      "Serious Eats named it Best Stainless Steel Skillet; sources disagree",
+      "No lid included (Serious Eats)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "demeyere-industry-5-12",
+    "name": "Demeyere Industry 5-Ply 12.5-inch Stainless Steel Fry Pan with Helper Handle (48632)",
+    "brand": "Demeyere",
+    "category": "stainless-steel-skillets",
+    "asin": "B00GCD9IPM",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B00GCD9IPM"
+      }
+    ],
+    "price_seen_cents": 24900,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/1944"
+    ],
+    "complaints": [
+      "Very heavy (4.2 lb) and awkward (ATK)",
+      "Noticeable small dents in ATK's abuse test"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "all-clad-d5-12",
+    "name": "All-Clad D5 Brushed Stainless 12-inch Fry Pan (SD55112)",
+    "brand": "All-Clad",
+    "category": "stainless-steel-skillets",
+    "asin": "B0051OER6S",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B0051OER6S"
+      }
+    ],
+    "price_seen_cents": 19800,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/1944"
+    ],
+    "complaints": [
+      "Heavier, smaller cooking surface and slower to transfer heat than the D3; ATK sees no reason to choose it over the D3"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "tramontina-tri-ply-12",
+    "name": "Tramontina 12-inch Tri-Ply Clad Stainless Steel Fry Pan",
+    "brand": "Tramontina",
+    "category": "stainless-steel-skillets",
+    "asin": "B00JAP44MQ",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B00JAP44MQ"
+      }
+    ],
+    "price_seen_cents": 5000,
+    "sources": [
+      "https://www.seriouseats.com/best-stainless-steel-skillets",
+      "https://www.americastestkitchen.com/equipment-reviews/1944"
+    ],
+    "complaints": [
+      "Sides slope gradually, reducing usable cooking area (Serious Eats); ATK's helper-handle model 80116/057DS had the narrowest surface (8.38 in) and food crowded",
+      "Model trap: ATK tested 80116/057DS (ASIN B01M7T40KR, Recommended with Reservations), not necessarily the Serious Eats pick (ASIN B00JAP44MQ)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "victorinox-fibrox-4-piece-set",
+    "name": "Victorinox 4-Piece Knife Set with Fibrox Handles (5.1193.4-X1)",
+    "brand": "Victorinox",
+    "category": "knife-sets",
+    "asin": "B004IEBTZ4",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B004IEBTZ4"
+      }
+    ],
+    "price_seen_cents": null,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment_reviews/1331-knife-block-sets",
+      "https://www.victorinox.com/us/en/Cutlery/Service/Cutlery-FAQ-/cms/service-cutlery-faq",
+      "https://www.victorinox.com/en-US/cms/how-to-sharpen-your-kitchen-knife/"
+    ],
+    "complaints": [
+      "Paring knife handle is bulky and suits larger hands (ATK)",
+      "No block or storage included; knives only (ATK)",
+      "No set price printed by ATK; ~$130–$150 seen only in search snippets"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "mercer-genesis-6-piece-block-set",
+    "name": "Mercer Culinary Genesis 6-Piece Forged Knife Block Set, Tempered Glass Block",
+    "brand": "Mercer Culinary",
+    "category": "knife-sets",
+    "asin": "B000IBU9FW",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B000IBU9FW"
+      }
+    ],
+    "price_seen_cents": 14900,
+    "sources": [
+      "https://www.reviewed.com/cooking/best-right-now/the-best-knife-sets"
+    ],
+    "complaints": [
+      "No honing steel or kitchen shears in the set (Reviewed)",
+      "Only one trusted recommender; no manufacturer page could be read (mercerculinary.com robot check)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "cuisinart-c77wtr-15p",
+    "name": "Cuisinart Classic Triple Rivet 15-Piece Knife Block Set (C77WTR-15P)",
+    "brand": "Cuisinart",
+    "category": "knife-sets",
+    "asin": "B01ALYD1WI",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B01ALYD1WI"
+      },
+      {
+        "id": "target",
+        "url": "https://www.target.com/p/cuisinart-classic-15pc-white-triple-rivet-knife-block-set-c77wtr-15p2/-/A-82362980"
+      }
+    ],
+    "price_seen_cents": 7800,
+    "sources": [
+      "https://www.foodandwine.com/lifestyle/kitchen/best-knife-block-set"
+    ],
+    "complaints": [
+      "Handles are fatter and less comfortable than the blades deserve; rivet seams catch food (F&W)",
+      "No true bread knife: the 5.5-in serrated utility is short for large loaves (F&W)",
+      "Steak-knife handles oversized for the small blades (F&W)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "material-trio",
+    "name": "Material The Trio of Knives (chef's, paring, serrated)",
+    "brand": "Material",
+    "category": "knife-sets",
+    "asin": null,
+    "merchants": [],
+    "price_seen_cents": 19500,
+    "sources": [
+      "https://www.seriouseats.com/best-knife-set-7110371"
+    ],
+    "complaints": [
+      "Serrated knife is a little short (Serious Eats)",
+      "No shears or block; soft blade covers only (Serious Eats)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "misen-7-piece-knife-set",
+    "name": "Misen 7-Piece Knife Set",
+    "brand": "Misen",
+    "category": "knife-sets",
+    "asin": null,
+    "merchants": [],
+    "price_seen_cents": 40800,
+    "sources": [
+      "https://www.seriouseats.com/best-knife-set-7110371",
+      "https://www.reviewed.com/cooking/best-right-now/the-best-knife-sets",
+      "https://www.foodandwine.com/lifestyle/kitchen/best-knife-block-set"
+    ],
+    "complaints": [
+      "Chef's and paring knives mid-pack on sharpness, not top (Serious Eats)",
+      "Chef's knife a little heavy (Reviewed)",
+      "Contents conflict: Serious Eats says no block, 8-in serrated and 8-in santoku; Reviewed lists a storage block, 9.5-in bread and 7.5-in santoku"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "mercer-millennia-3-piece-set",
+    "name": "Mercer Culinary Millennia 3-Piece Starter Set (M4CKDM3PCSS)",
+    "brand": "Mercer Culinary",
+    "category": "knife-sets",
+    "asin": "B0B5YNT915",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B0B5YNT915"
+      }
+    ],
+    "price_seen_cents": null,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment_reviews/1331-knife-block-sets"
+    ],
+    "complaints": [
+      "Paring knife handle is bulky and suits larger hands (ATK)",
+      "Set costs 18.3% more than buying the three knives separately (ATK)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "presto-eversharp-08800",
+    "name": "Presto EverSharp Electric Knife Sharpener (08800)",
+    "brand": "Presto",
+    "category": "knife-sharpeners",
+    "asin": "B00006IUWM",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B00006IUWM"
+      }
+    ],
+    "price_seen_cents": 4599,
+    "sources": [
+      "https://www.reviewed.com/cooking/best-right-now/the-best-knife-sharpeners",
+      "https://www.foodandwine.com/lifestyle/kitchen/best-knife-sharpeners",
+      "https://www.foodandwine.com/lifestyle/kitchen/best-electric-knife-sharpeners",
+      "https://www.americastestkitchen.com/equipment_reviews/2246-knife-sharpeners"
+    ],
+    "complaints": [
+      "ATK rates it Not Recommended: toothed edge, overheated blade, ground a half-inch indentation at a simulated chip, sparks with carbon steel",
+      "Struggled at heel and tip and rounded the test blade's heel (F&W)",
+      "Noisy and bulky (Reviewed); Presto does not disclose its angle (ATK)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "tumbler-rolling-sharpener",
+    "name": "Tumbler The Original Rolling Knife Sharpener",
+    "brand": "Tumbler",
+    "category": "knife-sharpeners",
+    "asin": "B0CGGVHBQG",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B0CGGVHBQG"
+      }
+    ],
+    "price_seen_cents": 9030,
+    "sources": [
+      "https://www.reviewed.com/cooking/best-right-now/the-best-knife-sharpeners",
+      "https://www.foodandwine.com/lifestyle/kitchen/best-knife-sharpeners",
+      "https://www.americastestkitchen.com/equipment_reviews/1608-the-best-manual-knife-sharpeners"
+    ],
+    "complaints": [
+      "ATK rates it Not Recommended: roller too low to reach the full edge, poor and uneven results, minor scratches",
+      "Magnetic base taller than some paring knives; large blades like cleavers need elevating (F&W)",
+      "Does not sharpen serrated knives (ATK)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "chefschoice-15xv",
+    "name": "Chef'sChoice Trizor XV EdgeSelect Electric Knife Sharpener (Model 15XV)",
+    "brand": "Chef'sChoice",
+    "category": "knife-sharpeners",
+    "asin": "B0018RSEMU",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B0018RSEMU"
+      },
+      {
+        "id": "walmart",
+        "url": "https://www.walmart.com/ip/Chef-sChoice-15-Trizor-XV-EdgeSelect-Professional-Electric-Knife-Sharpener-Straight-Serrated-Knives-Diamond-Abrasives-Patented-Sharpening-System-Made/479172875"
+      }
+    ],
+    "price_seen_cents": 12900,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment_reviews/2246-knife-sharpeners",
+      "https://www.foodandwine.com/lifestyle/kitchen/best-knife-sharpeners",
+      "https://www.foodandwine.com/lifestyle/kitchen/best-electric-knife-sharpeners",
+      "https://cdn.shopify.com/s/files/1/0336/6980/8263/files/Model_15XV_Manual.pdf"
+    ],
+    "complaints": [
+      "Leaves light cosmetic scratches on blade sides (ATK)",
+      "One angle only; it re-angles every knife to its edge (F&W); manual says 14° facets despite the '15' name",
+      "Bulky and expensive; first sharpening of a Western knife can take up to 20 pairs of pulls (F&W; manual)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "accusharp-001",
+    "name": "AccuSharp Knife and Tool Sharpener (001)",
+    "brand": "AccuSharp",
+    "category": "knife-sharpeners",
+    "asin": "B00004VWKQ",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B00004VWKQ"
+      }
+    ],
+    "price_seen_cents": 1199,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment_reviews/1608-the-best-manual-knife-sharpeners",
+      "https://www.reviewed.com/cooking/best-right-now/the-best-knife-sharpeners"
+    ],
+    "complaints": [
+      "Leaves a rough, toothy edge; ATK finishes with a honing rod",
+      "Hand-held over the blade; Reviewed calls it 'dangerous to use' (not ranked there)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "king-whetstone-starter-set",
+    "name": "KING Whetstone Starter Set (1000/6000 grit)",
+    "brand": "KING",
+    "category": "knife-sharpeners",
+    "asin": "B07V96KH7M",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B07V96KH7M"
+      }
+    ],
+    "price_seen_cents": 4100,
+    "sources": [
+      "https://www.seriouseats.com/best-knife-sharpeners"
+    ],
+    "complaints": [
+      "Soft stone dishes with use; no lapping plate included (Serious Eats)",
+      "Builds slurry, which complicates edge-leading strokes (Serious Eats)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "work-sharp-e5",
+    "name": "Work Sharp Culinary E5 Kitchen Knife Sharpener",
+    "brand": "Work Sharp",
+    "category": "knife-sharpeners",
+    "asin": null,
+    "merchants": [],
+    "price_seen_cents": 17000,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment_reviews/2246-knife-sharpeners",
+      "https://www.foodandwine.com/lifestyle/kitchen/best-electric-knife-sharpeners"
+    ],
+    "complaints": [
+      "Inconsistent results; often needed repeat cycles (ATK)",
+      "Belt damaged the test knife's plastic handle (ATK)",
+      "ASIN conflict: ATK links B0BMCWQDWS, F&W links B07S6XQ5K2"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
   }
 ]
