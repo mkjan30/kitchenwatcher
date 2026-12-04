@@ -2417,5 +2417,156 @@
     ],
     "last_price_cents": null,
     "tested_on": null
+  },
+  {
+    "id": "duxtop-9600ls",
+    "name": "Duxtop Portable Induction Cooktop (9600LS/BT-200DZ)",
+    "brand": "Duxtop",
+    "category": "induction-cooktops",
+    "asin": "B01FLR0ET8",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B01FLR0ET8"
+      }
+    ],
+    "price_seen_cents": 11700,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/2067-induction-burners",
+      "https://bestreviews.com/appliances/ranges/best-induction-burners",
+      "https://www.thesecura.com/product/duxtop-portable-induction-cooktop-countertop-burner-induction-hot-plate-with-lcd-sensor-touch-1800-watts-silver-9600ls-bt-200dz/",
+      "https://concordlibrary.org/uploads/library-of-things/InductionBurnerManual20240408-2.pdf"
+    ],
+    "complaints": [
+      "6.5-inch coil browned burgers unevenly unless they were moved around (ATK)",
+      "Fry oil took 20 minutes to come back up to temperature between batches (ATK)",
+      "Slick top has to sit level (BestReviews)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "nuwave-pic-flex-30501",
+    "name": "Nuwave PIC Flex Precision Induction Cooktop (30501)",
+    "brand": "Nuwave",
+    "category": "induction-cooktops",
+    "asin": "B08YJ6ZPFJ",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B08YJ6ZPFJ"
+      }
+    ],
+    "price_seen_cents": 6299,
+    "sources": [
+      "https://www.outdoorgearlab.com/reviews/camping-and-hiking/camping-stove/nuwave-pic-flex-induction-cooktop",
+      "https://bestreviews.com/appliances/ranges/best-induction-burners",
+      "https://cdn.shopify.com/s/files/1/0730/0658/0005/files/BM30501-Rev07-08-17-22-CB_WEBSITE.pdf",
+      "https://cdn.shopify.com/s/files/1/0730/0658/0005/files/BQ30501-Rev00-08-17-22-CB_WEBSITE.pdf"
+    ],
+    "complaints": [
+      "Tops out at 1,300 W, against 1,800 W for the other kept models (manufacturer spec)",
+      "Fan can be a little loud (BestReviews; GearLab calls it quiet)",
+      "Not recommended for pans larger than 10 inches (Nuwave manual)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "duxtop-9100mc",
+    "name": "Duxtop 1800W Portable Induction Cooktop (9100MC/BT-M20B)",
+    "brand": "Duxtop",
+    "category": "induction-cooktops",
+    "asin": "B00GMCAM2G",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B00GMCAM2G"
+      }
+    ],
+    "price_seen_cents": 8499,
+    "sources": [
+      "https://www.foodnetwork.com/how-to/packages/shopping/product-reviews/best-induction-cooktops",
+      "https://bestreviews.com/appliances/ranges/best-induction-burners",
+      "https://www.outdoorgearlab.com/reviews/camping-and-hiking/camping-stove/duxtop-1800w-portable-induction-cooktop",
+      "https://www.thesecura.com/product/duxtop-1800w-portable-induction-cooktop-countertop-burner-black-9100mc-bt-m20b/",
+      "https://manualshive.com/en/manual/duxtop/9100mc/2543738"
+    ],
+    "complaints": [
+      "Rim can collect debris and grease (Food Network)",
+      "Somewhat noisy, with a possible high-pitched sound on high settings (BestReviews)",
+      "Performance drops with warped cookware or kettles that don't sit flat (GearLab)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "duxtop-9620ls",
+    "name": "Duxtop LCD Portable Double Induction Cooktop (9620LS/BT-350DZ)",
+    "brand": "Duxtop",
+    "category": "induction-cooktops",
+    "asin": "B07GB149V7",
+    "merchants": [
+      {
+        "id": "amazon",
+        "url": "https://www.amazon.com/dp/B07GB149V7"
+      }
+    ],
+    "price_seen_cents": 23100,
+    "sources": [
+      "https://bestreviews.com/appliances/ranges/best-portable-induction-cooktops",
+      "https://manualshive.com/en/manual/duxtop/9620ls/2543744"
+    ],
+    "complaints": [
+      "The two burners share 1,800 W; the right one is capped at 1,000 W (manufacturer spec)",
+      "Right burner won't run while the left is at level 8.5 (1,500 W) or higher in Power Mode (Duxtop manual)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "ikea-tillreda",
+    "name": "IKEA TILLREDA Portable Induction Cooktop, 1 zone (104.935.20)",
+    "brand": "IKEA",
+    "category": "induction-cooktops",
+    "asin": null,
+    "merchants": [],
+    "price_seen_cents": 7499,
+    "sources": [
+      "https://www.tomsguide.com/home/home-appliances/we-tested-3-portable-induction-cooktops-at-wildly-different-prices-heres-our-verdict",
+      "https://www.tomsguide.com/home/kitchen-dining/i-tested-ikeas-portable-induction-cooktop-and-its-a-game-changer-for-small-spaces",
+      "https://www.ikea.com/us/en/p/tillreda-portable-induction-cooktop-1-zone-white-10493520/",
+      "https://www.ikea.com/us/en/manuals/tillreda-portable-induction-cooktop-1-zone-white__AA-2252670-1-1.pdf"
+    ],
+    "complaints": [
+      "Several owners report the fan starting on its own when the cooktop is idle, including at night (reviews on ikea.com)",
+      "Averaged 63 dB with an 87 dB peak in use (Tom's Guide)",
+      "No temperature mode or timer; low levels are coarse (manual; an ikea.com owner review)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
+  },
+  {
+    "id": "breville-control-freak-home-bmc800",
+    "name": "Breville the Control Freak Home (BMC800)",
+    "brand": "Breville",
+    "category": "induction-cooktops",
+    "asin": null,
+    "merchants": [],
+    "price_seen_cents": 149995,
+    "sources": [
+      "https://www.americastestkitchen.com/equipment-reviews/2067-induction-burners",
+      "https://www.tomsguide.com/home/kitchen-dining/ive-been-using-brevilles-portable-induction-stove-for-2-weeks-and-now-i-want-to-replace-my-gas-range",
+      "https://www.tomsguide.com/home/home-appliances/we-tested-3-portable-induction-cooktops-at-wildly-different-prices-heres-our-verdict",
+      "https://www.breville.com/en-us/product/bmc800",
+      "https://assets.breville.com/BMC800/BMC800_USCM_IB_K24_LR.pdf"
+    ],
+    "complaints": [
+      "Very expensive; Tom's Guide comparison ruled it out on price",
+      "Smallest pan had to be repositioned before it registered (Tom's Guide)",
+      "No preset for boiling water; the tester set 230-240 F for a rolling boil (Tom's Guide)"
+    ],
+    "last_price_cents": null,
+    "tested_on": null
   }
 ]
