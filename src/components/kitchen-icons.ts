@@ -1,5 +1,5 @@
 // Outline icons, 24×24, stroke-based. From Tabler Icons v3.48.0 (MIT, https://tabler.io/icons),
-// except `airFryer`, `mixer`, `foodProcessor`, `toaster`, `pressureCooker`, `riceCooker` and `microwave`: Tabler has none, so they are drawn on the same grid and stroke rules.
+// except `airFryer`, `mixer`, `foodProcessor`, `toaster`, `pressureCooker`, `riceCooker`, `microwave`, `skillet`, `knife`, `sharpener` and `induction`: Tabler has none, so they are drawn on the same grid and stroke rules.
 export const ICONS: Record<string, string[]> = {
   airFryer: [
     'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2',
@@ -51,6 +51,28 @@ export const ICONS: Record<string, string[]> = {
     'M18 9v.01',
     'M18 12v.01',
     'M18 15v.01',
+  ],
+  skillet: [
+    'M3 11h14v1a5 5 0 0 1 -5 5h-4a5 5 0 0 1 -5 -5l0 -1',
+    'M17 12h4',
+    'M7 8c0 -1 1 -1 1 -2',
+    'M11 8c0 -1 1 -1 1 -2',
+  ],
+  knife: [
+    'M10 9h11c-1 4 -5 6 -11 6l0 -6',
+    'M10 10h-5.5a1.5 1.5 0 0 0 0 3h5.5',
+    'M6.5 11.5h.01',
+  ],
+  sharpener: [
+    'M3 15h18v4h-18l0 -4',
+    'M5 15l1 -2h12l1 2',
+    'M7 10l11 -5',
+  ],
+  induction: [
+    'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2',
+    'M12 11m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+    'M12 11m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0',
+    'M7 17h3',
   ],
   mug: [
     'M4.083 5h10.834a1.08 1.08 0 0 1 1.083 1.077v8.615c0 2.38 -1.94 4.308 -4.333 4.308h-4.334c-2.393 0 -4.333 -1.929 -4.333 -4.308v-8.615a1.08 1.08 0 0 1 1.083 -1.077',
