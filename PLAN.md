@@ -37,6 +37,7 @@ Target: **~1,000 published pages by 2027-03-27**, research-based (no hands-on te
 9. Specialty & outdoor cooking — pizza ovens, griddles, sous vide, bread machines, dehydrators, slow cookers.
 10. Major appliances — dishwashers, ranges, range hoods, refrigerators (recall- and error-code-heavy; research model fits).
 11. Water & storage — water filter pitchers and under-sink filters, food storage, countertop ice makers.
+12. Brand questions (added 2026-12-11, owner-approved competitor plan Phase B) — /guides/ pages answering what people ask about brands we cover (warranty, where made, parts and service, model numbers), sourced from maker pages and CPSC. One intent per page; no overlap with category recall or error-code guides.
 
 Keyword volumes are approximate (Ahrefs Keywords Explorer not available on this account). Verify in Ahrefs/GKP before each brief. Target long-tail: "{model} review", "{a} vs {b}", "best X under $N", "{model} price history", "air fryer {dish} {model}", "{model} error code".
 
