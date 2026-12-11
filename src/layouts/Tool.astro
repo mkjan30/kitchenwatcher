@@ -1,0 +1,85 @@
+---
+// Calculators (/tools/{slug}/) → Article + WebApplication (+ FAQPage). The tool renders first; the MDX body explains the
+// method and carries the sourced tables. Numbers come from data/tools/{tool}.json, each with its source URL.
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import PageMeta from '../components/PageMeta.astro';
+import Toc from '../components/Toc.astro';
+import Faq from '../components/Faq.astro';
+import Sources from '../components/Sources.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import Newsletter from '../components/Newsletter.astro';
+import ElectricityCost from '../components/tools/ElectricityCost.astro';
+import RiceWater from '../components/tools/RiceWater.astro';
+import OvenToAirFryer from '../components/tools/OvenToAirFryer.astro';
+import CoffeeRatio from '../components/tools/CoffeeRatio.astro';
+import PressureTimes from '../components/tools/PressureTimes.astro';
+import { abs, articleLd, authorOf, faqLd, humanize, urlFor } from '../lib/site';
+
+interface Props { entry: CollectionEntry<'tools'>; headings?: MarkdownHeading[] }
+const { entry, headings } = Astro.props;
+const d = entry.data;
+const author = await authorOf(d.author);
+const path = urlFor(entry);
+
+const files = import.meta.glob<{ default: unknown }>('../../data/tools/*.json', { eager: true });
+const data = files[`../../data/tools/${d.tool}.json`]?.default;
+if (!data) throw new Error(`data/tools/${d.tool}.json missing for ${path}`);
+const Tool = { 'electricity-cost': ElectricityCost, 'rice-water-ratio': RiceWater, 'oven-to-air-fryer': OvenToAirFryer, 'coffee-ratio': CoffeeRatio, 'pressure-cooker-times': PressureTimes }[d.tool];
+
+const ld = [
+  articleLd(entry, author, path),
+  {
+    '@type': 'WebApplication',
+    name: d.title,
+    url: abs(path),
+    description: d.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (runs in the browser)',
+    isAccessibleForFree: true,
+    publisher: { '@id': abs('/#org') },
+  },
+  ...faqLd(d.faq),
+];
+const crumbs = [{ name: 'Calculators', path: '/tools/' }, { name: d.title, path }];
+const tocExtra = d.faq?.length ? [{ slug: 'faq', text: 'Frequently asked questions' }] : [];
+---
+
+<Base title={d.title} description={d.description} crumbs={crumbs} ld={ld}>
+  <article>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.description}</p>
+    <PageMeta author={author} published={d.published} updated={d.updated} />
+    <Tool data={data} />
+    <aside class="tool-note">
+      <strong>Where the numbers come from:</strong> every figure this calculator uses is a manufacturer spec or a published standard, listed with its source below. It does arithmetic on those figures; it doesn't know your appliance. <a href="/how-we-research/">How we research</a>.
+    </aside>
+    <Toc headings={headings} extra={tocExtra} />
+    <slot />
+    {d.hub && <p class="hub-back">More on this: <a href={`/best/${d.hub}/`}>best {humanize(d.hub).toLowerCase()}</a> and <a href="/tools/">all kitchen calculators</a>.</p>}
+    <Faq faq={d.faq} />
+    <Sources urls={d.sources} />
+    <Newsletter id="nl-article" />
+    <AuthorBox author={author} />
+  </article>
+</Base>
+
+<style is:global>
+  .tool-note { background: var(--tint); border-left: 4px solid var(--accent); padding: 0.8rem 1rem; margin-block: 1rem 1.5rem; font-size: 0.9rem; }
+  .hub-back { font-size: 0.95rem; }
+  .calc { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 1.1rem 1.2rem 1.2rem; margin-block: 1.5rem; background: var(--surface); }
+  .calc h2 { font-size: 1.15rem; margin: 0 0 0.9rem; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem 1rem; }
+  .calc label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; font-weight: 600; }
+  .calc input, .calc select { font: inherit; font-weight: 400; font-size: 1rem; padding: 0.5rem 0.6rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg); color: var(--ink); min-height: 44px; width: 100%; box-sizing: border-box; }
+  .calc input:focus-visible, .calc select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .calc-out { margin-top: 1.1rem; padding: 0.9rem 1rem; background: var(--accent-soft); border-radius: var(--radius); }
+  .calc-out p { margin: 0.2rem 0; }
+  .calc-big { font-size: 1.6rem; font-weight: 700; font-family: var(--serif); }
+  .calc-small { font-size: 0.85rem; color: var(--muted); }
+  .calc table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 0.8rem; }
+  .calc th, .calc td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .calc .hidden { display: none; }
+  .calc noscript p { color: var(--muted); font-size: 0.9rem; }
+</style>

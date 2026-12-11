@@ -133,3 +133,8 @@ const MERCHANTS: Record<string, string> = {
   fellow: 'Fellow',
 };
 export const merchantName = (id: string) => MERCHANTS[id] ?? humanize(id);
+
+// Store domains from data/products.json. Body links to them must go through <AffiliateLink> (lint rule), so components that
+// cite a manual hosted on one show it as text; the URL still appears in the page's Sources list.
+const MERCHANT_HOSTS = new Set((products as Product[]).flatMap((p) => p.merchants.map((m) => new URL(m.url).hostname.replace(/^www\./, ''))));
+export const linkable = (url?: string | null) => (url && !MERCHANT_HOSTS.has(new URL(url).hostname.replace(/^www\./, '')) ? url : null);

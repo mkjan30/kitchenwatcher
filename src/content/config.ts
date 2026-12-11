@@ -111,6 +111,15 @@ const smartKitchen = defineCollection({
   schema: (c) => z.object({ ...base(c), ...guideFields }).strict().superRefine(gate(['sources'])),
 });
 
+// Calculators (/tools/{slug}/). `tool` picks the interactive component; its numbers live in data/tools/{tool}.json,
+// each value with the source it came from. The MDX body explains the method and carries the sourced tables.
+export const TOOLS = ['electricity-cost', 'rice-water-ratio', 'oven-to-air-fryer', 'coffee-ratio', 'pressure-cooker-times'] as const;
+const tools = defineCollection({
+  loader: mdx('tools'),
+  schema: (c) =>
+    z.object({ ...base(c), tool: z.enum(TOOLS), hub: slug.optional() }).strict().superRefine(gate(['sources'])),
+});
+
 const recipes = defineCollection({
   loader: mdx('recipes'),
   schema: (c) =>
@@ -176,6 +185,7 @@ export const collections = {
   'smart-kitchen': smartKitchen,
   recipes,
   guides,
+  tools,
   deals,
   authors,
 };

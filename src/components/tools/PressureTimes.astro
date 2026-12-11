@@ -1,0 +1,64 @@
+---
+// The full chart is rendered as HTML (works without JavaScript, and Google can read it); the script only filters rows.
+interface Row { category: string; food: string; amount?: string | null; state?: string | null; minutes: string | number; pressure?: string | null; release?: string | null; liquid?: string | null; note?: string | null }
+interface Chart { id: string; label: string; source_url: string; note?: string; rows: Row[] }
+interface Data { charts: Chart[] }
+import { linkable } from '../../lib/site';
+const { data } = Astro.props as { data: Data };
+const cats = [...new Set(data.charts.flatMap((c) => c.rows.map((r) => r.category)))];
+const has = (c: Chart, k: 'pressure' | 'release' | 'liquid') => c.rows.some((r) => r[k]); // hide columns a chart never fills
+---
+
+<section class="calc" id="calc" aria-labelledby="calc-h">
+  <h2 id="calc-h">Find a cooking time</h2>
+  <form class="calc-grid" onsubmit="return false" role="search">
+    <label>Search a food <input name="q" type="search" placeholder="e.g. chicken breast, black beans" autocomplete="off" /></label>
+    <label>Category
+      <select name="cat"><option value="">All</option>{cats.map((c) => <option>{c}</option>)}</select>
+    </label>
+    {data.charts.length > 1 && (
+      <label>Chart
+        <select name="chart"><option value="">All</option>{data.charts.map((c) => <option value={c.id}>{c.label}</option>)}</select>
+      </label>
+    )}
+  </form>
+  <p class="calc-small" aria-live="polite" data-o="count"></p>
+  {data.charts.map((c) => (
+    <div data-chart={c.id}>
+      <h3>{c.label}</h3>
+      {c.note && <p class="calc-small">{c.note}</p>}
+      <table>
+        <thead><tr><th scope="col">Food</th><th scope="col">Minutes</th>{has(c, 'pressure') && <th scope="col">Pressure</th>}{has(c, 'release') && <th scope="col">Release</th>}{has(c, 'liquid') && <th scope="col">Liquid</th>}</tr></thead>
+        <tbody>
+          {[...c.rows].sort((x, y) => x.category.localeCompare(y.category) || x.food.localeCompare(y.food)).map((r) => (
+            <tr data-cat={r.category} data-text={`${r.food} ${r.category} ${r.state ?? ''}`.toLowerCase()}>
+              <td>{r.food}{r.amount && <span class="calc-small"> · {r.amount}</span>}{r.state && r.state !== 'null' && <span class="calc-small"> · {r.state}</span>}{r.note && <br />}{r.note && <span class="calc-small">{r.note}</span>}</td>
+              <td>{r.minutes}</td>{has(c, 'pressure') && <td>{r.pressure ?? '—'}</td>}{has(c, 'release') && <td>{r.release ?? '—'}</td>}{has(c, 'liquid') && <td>{r.liquid ?? '—'}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="calc-small">Source: {linkable(c.source_url) ? <a href={c.source_url}>{c.label}</a> : <span>{c.label} (listed in Sources below)</span>}, transcribed as printed, sorted by category.</p>
+    </div>
+  ))}
+</section>
+
+<script is:inline>
+  (() => {
+    const f = document.querySelector('#calc form'), count = document.querySelector('#calc [data-o="count"]');
+    const rows = [...document.querySelectorAll('#calc tbody tr')];
+    const run = () => {
+      const q = f.q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), cat = f.cat.value, ch = f.chart ? f.chart.value : '';
+      let n = 0;
+      rows.forEach((tr) => {
+        const box = tr.closest('[data-chart]');
+        const ok = (!cat || tr.dataset.cat === cat) && q.every((w) => tr.dataset.text.includes(w)) && (!ch || box.dataset.chart === ch);
+        tr.classList.toggle('hidden', !ok); if (ok) n++;
+      });
+      document.querySelectorAll('#calc [data-chart]').forEach((b) => b.classList.toggle('hidden', !b.querySelector('tbody tr:not(.hidden)')));
+      count.textContent = q.length || cat || ch ? `${n} of ${rows.length} foods shown.` : `${rows.length} foods.`;
+    };
+    f.addEventListener('input', run);
+    run();
+  })();
+</script>

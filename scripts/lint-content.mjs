@@ -57,7 +57,7 @@ for (const e of live) {
   const handsOn = e.body.match(HANDS_ON);
   if (handsOn) fail(where, `implies hands-on use: "${handsOn[0]}"`);
   if (links.length < 3) fail(where, `${links.length} internal links in body, need ≥3`);
-  if (['reviews', 'guides'].includes(e.collection) && !/^\|[\s:|-]+\|\s*$/m.test(e.body) && !/<table/i.test(e.body)) {
+  if (['reviews', 'guides', 'tools'].includes(e.collection) && !/^\|[\s:|-]+\|\s*$/m.test(e.body) && !/<table/i.test(e.body)) {
     fail(where, 'no measurement table');
   }
   if (e.collection === 'recipes' && !live.some((r) => r.collection === 'reviews' && r.data.product_id === e.data.product_id)) {

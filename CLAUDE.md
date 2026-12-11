@@ -13,7 +13,7 @@ Read PLAN.md once per session before doing anything. It is the source of truth f
 
 ## Repo layout
 ```
-src/content/{reviews,best,vs,smart-kitchen,recipes,guides,deals}/*.mdx
+src/content/{reviews,best,vs,smart-kitchen,recipes,guides,tools,deals}/*.mdx
 src/content/config.ts        # zod schemas — enforce, never loosen
 src/components/              # ProductCard VerdictBox PriceWatch RecipeCard AuthorBox AffiliateLink
 src/layouts/                 # Review Guide Recipe Deals — each emits its JSON-LD
@@ -23,7 +23,7 @@ workers/price-watch/         # scraper, D1 schema, alert sender
 ```
 
 ## URL rules
-- `/reviews/{slug}/` `/best/{category}/` `/vs/{a}-vs-{b}/` `/smart-kitchen/{slug}/` `/deals/{yyyy-ww}/` `/watch/{product-slug}/` `/recipes/{appliance}/{slug}/` `/guides/{slug}/`
+- `/reviews/{slug}/` `/best/{category}/` `/vs/{a}-vs-{b}/` `/smart-kitchen/{slug}/` `/deals/{yyyy-ww}/` `/watch/{product-slug}/` `/recipes/{appliance}/{slug}/` `/guides/{slug}/` `/tools/{slug}/` (calculators, approved 2026-12-11)
 - One folder deep. Trailing slash. Lowercase, hyphens. Never change a published slug; add a redirect in `_redirects` if unavoidable.
 
 ## Content rules (every page)

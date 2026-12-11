@@ -1,5 +1,5 @@
 // Outline icons, 24×24, stroke-based. From Tabler Icons v3.48.0 (MIT, https://tabler.io/icons),
-// except `airFryer`, `mixer`, `foodProcessor`, `toaster`, `pressureCooker`, `riceCooker`, `microwave`, `skillet`, `knife`, `sharpener` and `induction`: Tabler has none, so they are drawn on the same grid and stroke rules.
+// except `airFryer`, `mixer`, `foodProcessor`, `toaster`, `pressureCooker`, `riceCooker`, `skillet`, `knife`, `sharpener` and `induction`: Tabler has none, so they are drawn on the same grid and stroke rules.
 export const ICONS: Record<string, string[]> = {
   airFryer: [
     'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2',
@@ -44,13 +44,6 @@ export const ICONS: Record<string, string[]> = {
     'M12 6v-1',
     'M10.5 5h3',
     'M10 15.5h4',
-  ],
-  microwave: [
-    'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2',
-    'M6 8h9v8h-9l0 -8',
-    'M18 9v.01',
-    'M18 12v.01',
-    'M18 15v.01',
   ],
   skillet: [
     'M3 11h14v1a5 5 0 0 1 -5 5h-4a5 5 0 0 1 -5 -5l0 -1',

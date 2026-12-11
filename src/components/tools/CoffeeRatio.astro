@@ -1,0 +1,66 @@
+---
+// Coffee (g) = water (ml) × grams-per-litre ÷ 1000, or the reverse. 1 g of water ≈ 1 ml.
+interface Preset { id: string; label: string; grams_per_liter: number; range_g_per_l?: [number, number]; source_url: string }
+interface Cup { id: string; label: string; ml: number; source_url: string }
+interface Data { presets: Preset[]; cups: Cup[]; tablespoon_grams: { value: number | null; note: string; source_url?: string } }
+const { data } = Astro.props as { data: Data };
+---
+
+<section class="calc" id="calc" aria-labelledby="calc-h">
+  <h2 id="calc-h">Coffee and water amounts</h2>
+  <form class="calc-grid" onsubmit="return false">
+    <label>Work out
+      <select name="mode"><option value="coffee">Coffee for my water</option><option value="water">Water for my coffee</option></select>
+    </label>
+    <label>Strength
+      <select name="preset">
+        {data.presets.map((p) => <option value={p.id}>{p.label}</option>)}
+        <option value="custom">My own ratio</option>
+      </select>
+    </label>
+    <label data-show="custom" class="hidden">1 part coffee to N parts water <input name="ratio" type="number" inputmode="decimal" min="5" max="25" step="0.5" value="16" /></label>
+    <label><span data-o="amtLabel">Water</span> <input name="amount" type="number" inputmode="decimal" min="0" step="1" value="10" /></label>
+    <label data-show="water-units">Water measured in
+      <select name="unit">
+        {data.cups.map((c) => <option value={c.id}>{c.label} ({c.ml} ml)</option>)}
+        <option value="ml">Millilitres</option>
+        <option value="oz">US fluid ounces</option>
+      </select>
+    </label>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <p><span data-o="outLabel">Coffee</span>: <span class="calc-big" data-o="out">–</span> <span class="calc-small" data-o="alt"></span></p>
+    <p class="calc-small" data-o="ratio"></p>
+    <p class="calc-small">{data.tablespoon_grams.value ? data.tablespoon_grams.note : 'Tablespoons of ground coffee vary in weight with grind and roast, so use a kitchen scale for grams.'}</p>
+  </div>
+  <noscript><p>This calculator needs JavaScript. Grams of coffee = millilitres of water × grams per litre ÷ 1,000.</p></noscript>
+</section>
+
+<script is:inline define:vars={{ presets: data.presets, cups: data.cups, tbsp: data.tablespoon_grams.value }}>
+  (() => {
+    const f = document.querySelector('#calc form'), o = (k) => document.querySelector(`#calc [data-o="${k}"]`);
+    const show = (k, on) => document.querySelectorAll(`#calc [data-show="${k}"]`).forEach((el) => el.classList.toggle('hidden', !on));
+    const mlPer = (u) => (u === 'ml' ? 1 : u === 'oz' ? 29.5735 : (cups.find((c) => c.id === u) || {}).ml);
+    const run = () => {
+      const custom = f.preset.value === 'custom', toCoffee = f.mode.value === 'coffee';
+      show('custom', custom); show('water-units', toCoffee);
+      const p = presets.find((x) => x.id === f.preset.value);
+      const gpl = custom ? 1000 / +f.ratio.value : p && p.grams_per_liter;
+      o('amtLabel').textContent = toCoffee ? 'Water' : 'Coffee, grams';
+      o('outLabel').textContent = toCoffee ? 'Coffee' : 'Water';
+      const n = +f.amount.value; if (!(n > 0) || !(gpl > 0)) return;
+      if (toCoffee) {
+        const ml = n * mlPer(f.unit.value), g = (ml * gpl) / 1000;
+        o('out').textContent = `${g.toFixed(1)} g`;
+        o('alt').textContent = `for ${Math.round(ml)} ml of water` + (tbsp ? ` · about ${(g / tbsp).toFixed(1)} level tbsp` : '');
+      } else {
+        const ml = (n * 1000) / gpl;
+        o('out').textContent = `${Math.round(ml)} ml`;
+        o('alt').textContent = `≈ ${(ml / 29.5735).toFixed(1)} US fl oz`;
+      }
+      o('ratio').textContent = `That's 1 : ${(1000 / gpl).toFixed(1)} coffee to water by weight (${gpl.toFixed(1)} g per litre).` + (p && !custom && p.range_g_per_l ? ` Source range: ${p.range_g_per_l[0]}–${p.range_g_per_l[1]} g per litre.` : '');
+    };
+    f.addEventListener('input', run);
+    run();
+  })();
+</script>

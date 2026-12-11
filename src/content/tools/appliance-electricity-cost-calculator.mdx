@@ -1,0 +1,98 @@
+---
+title: "Appliance Electricity Cost Calculator for Kitchen Gear"
+description: "Pick an air fryer, induction burner, microwave or rice cooker, enter minutes and uses a week, and see kWh and cost per use, month and year at 18.17¢/kWh."
+author: maksud
+published: 2026-12-11
+updated: 2026-12-11
+primary_keyword: "appliance electricity cost calculator"
+secondary_keywords: ["air fryer electricity cost calculator", "how much does it cost to run an air fryer", "kitchen appliance power consumption", "induction cooktop cost per hour"]
+draft: false
+tool: electricity-cost
+hub: air-fryers
+sources:
+  - "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a"
+  - "https://www.pubs.ext.vt.edu/2901/2901-9014/2901-9014.html"
+  - "https://www.which.co.uk/reviews/air-fryers/article/air-fryer-vs-oven-energy-cost-cooking-results-compared-aPpAt8D1Agy5"
+  - "https://images.thdstatic.com/catalog/pdfImages/30/306d6307-84f8-4258-a9c5-d98b9f3983b2.pdf"
+  - "https://embed.widencdn.net/download/worldkitchen/h3ykivbmnv/140-3006-01_IB_VortexPlusAF_6Qt_SS_US_Manual_R10-FINAL-05-21-2024_LoRes.pdf?u=twfrp7"
+  - "https://cosori.com/cdn/shop/files/TurboBlaze_Manual_US.pdf"
+  - "https://concordlibrary.org/uploads/library-of-things/InductionBurnerManual20240408-2.pdf"
+  - "https://cdn.shopify.com/s/files/1/0730/0658/0005/files/BM30501-Rev07-08-17-22-CB_WEBSITE.pdf"
+  - "https://images.homedepot-static.com/catalog/pdfImages/fb/fb6df202-147c-4227-8107-017db04f8ed2.pdf"
+  - "https://assets.breville.com/BMO650/BMO650_USCM_IB_L24_LR.pdf"
+  - "https://store.zojirushi.com/cdn/shop/files/ns-zcc_en.pdf"
+  - "https://cuckooamerica.com/cdn/shop/files/CR-0655F_User_Manual.pdf"
+  - "https://embed.widencdn.net/download/worldkitchen/etzyy5wat7/112-0169-01_113-0058-01_IB_DuoPlusV4_US_Manual_R24-FINAL-06-30-2025_LoRes.pdf?u=twfrp7"
+  - "https://images.thdstatic.com/catalog/pdfImages/da/da60176b-126f-490a-b1a4-f1bd1654c887.pdf"
+  - "https://assets.breville.com/BES450/BES450_USCM_IB_M26_LR.pdf"
+  - "https://assets.breville.com/BTA720/BTA720_BTA730_USCM_IB_F26_LR.pdf"
+faq:
+  - q: "How much does it cost to run an air fryer?"
+    a: "At most about 28 to 31 cents an hour for air fryers rated 1,550 to 1,725 watts, at EIA's preliminary September 2026 US average of 18.17 cents per kWh. A 15-minute cook in the 1,700-watt Instant Vortex Plus is at most 0.425 kWh, about 7.7 cents. Real cooks cost less, because the element cycles once the basket is hot."
+  - q: "How do I calculate the electricity cost of an appliance?"
+    a: "Multiply the rated watts by the hours of use and divide by 1,000 to get kWh, the formula Virginia Cooperative Extension and Which? both give. Then multiply kWh by your price per kWh. A 1,000-watt pressure cooker running 10 minutes is 1,000 × (10 ÷ 60) ÷ 1,000 = 0.167 kWh, about 3 cents at 18.17 cents."
+  - q: "How much does an induction cooktop cost per hour?"
+    a: "At full power, about 32.7 cents an hour for an 1,800-watt burner such as the Duxtop 9600LS and 23.6 cents for the 1,300-watt Nuwave PIC Flex, at 18.17 cents per kWh. Lower settings draw less: the Duxtop manual lists 1,000 watts at level 6.0, which is about 18 cents an hour."
+  - q: "Why is my real electricity cost lower than the calculator says?"
+    a: "Because the calculator multiplies the rated wattage by the full time, and rated wattage is a maximum. Which? notes this method assumes the product is always using maximum power. Thermostats switch heating elements on and off, and lower settings draw less, so a plug-in energy monitor on your own appliance will usually read lower."
+  - q: "Which electricity rate should I use?"
+    a: "The all-in price per kWh from your own bill, delivery charges included. The calculator starts at EIA's US average residential price, 18.17 cents for September 2026, a preliminary figure. EIA's same table puts Hawaii at 48.31 cents and Nevada at 13.25 cents, so your state can change the answer several times over."
+---
+
+An appliance's electricity cost is its rated watts times the hours it runs, divided by 1,000, times your price per kWh. At the US average residential price of 18.17 cents per kWh (EIA, September 2026, preliminary), a 1,700-watt air fryer running 15 minutes costs at most about 7.7 cents, and an 1,800-watt induction burner on full power about 33 cents an hour. Rated watts are a ceiling, so real use is usually lower.
+
+Kitchen Watcher didn't measure any of these appliances. Every wattage below comes from the maker's own manual, and the rate comes from the [US Energy Information Administration](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a); see [how we research](/how-we-research/).
+
+## How this calculator works
+
+The math is the formula the [Virginia Cooperative Extension](https://www.pubs.ext.vt.edu/2901/2901-9014/2901-9014.html) energy guide gives: watts × hours used ÷ 1,000 = kWh, then kWh × your rate = cost. The calculator runs it three times:
+
+- **Per use:** watts × (minutes ÷ 60) ÷ 1,000 × rate.
+- **Per month and per year:** the per-use figure times your uses per week, scaled to a month and a year.
+
+Each input and where its default comes from:
+
+- **Watts.** Pick an appliance and the field fills with the rated wattage printed in that model's manual. To use your own, type the number from the rating plate on the bottom or back of your appliance, which is where Virginia Cooperative Extension says to look.
+- **Minutes per use.** A starting value only; change it to match how you cook. Where a manual gives a cook time, the default uses it (see the table). Otherwise it is a round example number.
+- **Uses per week.** Your number.
+- **Rate.** 18.17 cents per kWh, the US average residential price for September 2026 in EIA Electric Power Monthly Table 5.6.A, released November 24, 2026. EIA marks 2026 values as preliminary; the next release is due December 23, 2026. Replace it with the rate from your bill.
+
+The calculator does the arithmetic. For why the label wattage overstates real use, and how air fryers compare with ovens in lab measurements, read our guide to [how much electricity an air fryer uses](/guides/air-fryer-electricity-cost/). For induction settings, cost per meal and the gas comparison, see [how much electricity an induction cooktop uses](/guides/induction-cooktop-electricity-cost/).
+
+## Wattages and default times in the calculator
+
+Every wattage is the maker's rated input (manufacturer spec). The last two columns are the calculator's output at the default time and at a full hour, at 18.17 cents per kWh, and are upper bounds.
+
+| Appliance | Rated watts | Default minutes and where it comes from | Max kWh per default use | Max cost per default use | Max cost per hour |
+|---|---|---|---|---|---|
+| Ninja AF101 air fryer | 1,550 W (manufacturer spec, AF101C owner's guide) | 20, example | 0.517 | 9.4¢ | 28.2¢ |
+| Instant Vortex Plus 6 qt air fryer | 1,700 W (manufacturer spec, US user manual) | 15, the manual's Air Fry default time | 0.425 | 7.7¢ | 30.9¢ |
+| Cosori TurboBlaze 6 qt air fryer | 1,725 W (manufacturer spec, US manual) | 10, the Air Fry default in the manual's cooking chart | 0.288 | 5.2¢ | 31.3¢ |
+| Duxtop 9600LS induction burner | 1,800 W at level 10 (manufacturer spec, [manual](https://concordlibrary.org/uploads/library-of-things/InductionBurnerManual20240408-2.pdf)) | 30, example | 0.900 | 16.4¢ | 32.7¢ |
+| Nuwave PIC Flex induction burner | 1,300 W default (manufacturer spec, [manual](https://cdn.shopify.com/s/files/1/0730/0658/0005/files/BM30501-Rev07-08-17-22-CB_WEBSITE.pdf)) | 30, example | 0.650 | 11.8¢ | 23.6¢ |
+| Toshiba EM131A5C-BS microwave | 1,550 W rated input; 1,100 W output (manufacturer spec, manual) | 5, example | 0.129 | 2.3¢ | 28.2¢ |
+| Breville BMO650 microwave | 1,350 W input; 900 W output (manufacturer spec, [instruction book](https://assets.breville.com/BMO650/BMO650_USCM_IB_L24_LR.pdf)) | 5, example | 0.113 | 2.0¢ | 24.5¢ |
+| Zojirushi NS-ZCC10 rice cooker | 680 W (manufacturer spec, manual) | 55, top of the manual's 48 to 55 minutes for regular white rice | 0.623 | 11.3¢ | 12.4¢ |
+| Cuckoo CR-0655F rice cooker | 580 W (manufacturer spec, user manual) | 53, top of the manual's 35 to 53 minutes on the Glutinous menu, 2 to 6 persons | 0.512 | 9.3¢ | 10.5¢ |
+| Instant Pot Duo Plus V4 6 qt | 1,000 W (manufacturer spec, V4 manual) | 10, the manual's Pressure Cook default | 0.167 | 3.0¢ | 18.2¢ |
+| Ninja CE251 drip coffee maker | 1,100 W (manufacturer spec, owner's guide) | 15, top of the guide's 12 to 15 minutes for a full carafe | 0.275 | 5.0¢ | 20.0¢ |
+| Breville Bambino espresso machine | 1,560 W (manufacturer spec, [BES450 instruction book](https://assets.breville.com/BES450/BES450_USCM_IB_M26_LR.pdf)) | 5, example | 0.130 | 2.4¢ | 28.3¢ |
+| Breville BTA720XL toaster | 900 W (manufacturer spec, [instruction book](https://assets.breville.com/BTA720/BTA720_BTA730_USCM_IB_F26_LR.pdf)) | 3, example | 0.045 | 0.8¢ | 16.4¢ |
+
+Rows marked "example" use a round number because the manual read for that model gives no typical cook or brew time. The microwave rows use rated input, not the output figure on the box: input is what the meter counts, output is the cooking power. A kettle is left out because no kettle is among the products we cover.
+
+For how these models compare beyond power draw, see the [best air fryers](/best/air-fryers/), [best induction cooktops](/best/induction-cooktops/), [best microwaves](/best/microwaves/) and [best rice cookers](/best/rice-cookers/) pages, or the reviews of the [Ninja AF101](/reviews/ninja-af101/), [Instant Pot Duo Plus](/reviews/instant-pot-duo-plus-6qt/) and [Zojirushi NS-ZCC10](/reviews/zojirushi-ns-zcc10/).
+
+## Limits: what the calculator can't know
+
+**Rated wattage is a maximum.** [Which?](https://www.which.co.uk/reviews/air-fryers/article/air-fryer-vs-oven-energy-cost-cooking-results-compared-aPpAt8D1Agy5) notes that estimating from the power rating assumes the product is always using maximum power, and Virginia Cooperative Extension says the actual power used depends on the setting. Thermostats in air fryers, rice cookers and espresso machines switch the element on and off once they reach temperature. The calculator has no way to model that cycling, so treat every result as an upper bound, not a forecast of your bill. It doesn't apply a reduction percentage, because none of the sources read gives one that fits every appliance.
+
+**Settings change the draw.** The Duxtop manual lists 100 W at level 0.5 up to 1,800 W at level 10, and Nuwave's lets you cap the PIC Flex at 600 or 900 W. If you cook on a lower setting, type that wattage instead.
+
+**Time on the timer isn't the whole run.** The Instant Pot's manual says cooking begins once the pot reaches pressure, and that getting there can take 10 to 15 minutes; that heat-up and keep-warm come on top of the 10-minute default. Air fryer preheats (3 minutes in Ninja's AF101C guide, up to 4 in Cosori's chart) and rice cooker keep-warm (Zojirushi lists an average 37 W on the NS-ZCC10) aren't in the defaults either. Add the minutes if you want them counted.
+
+**Your model may differ.** Wattage varies by size and version: the 8-quart Duo Plus V4 is 1,200 W, for example. Check the rating plate on your own appliance.
+
+**Your rate may differ.** The national average hides a wide spread: in EIA's September 2026 table, Hawaii's residential average was 48.31 cents and Nevada's 13.25 cents. Use the all-in price from your bill.
+
+For anything about safe use, such as extension cords or run-time limits, follow your appliance's manual, not this page.

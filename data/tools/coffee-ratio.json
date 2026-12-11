@@ -1,0 +1,64 @@
+{
+  "presets": [
+    {
+      "id": "sca-golden-cup",
+      "label": "SCA Golden Cup (55 g per litre)",
+      "grams_per_liter": 55,
+      "range_g_per_l": [49.5, 60.5],
+      "source_url": "https://static1.squarespace.com/static/587af1d4db29d69a1a226b95/t/60748749cf593c00972df582/1618249556105/SCA+Protocols+%26+Best+Practices.pdf"
+    },
+    {
+      "id": "moccamaster",
+      "label": "Moccamaster manual (55 g per litre)",
+      "grams_per_liter": 55,
+      "range_g_per_l": null,
+      "source_url": "https://www.williams-sonoma.com/netstorage/pdf/Technivorm-Moccamaster-KBG-Select-Manual.pdf"
+    },
+    {
+      "id": "oxo-brew",
+      "label": "OXO Brew manual (8 g per 5 fl oz cup, about 54 g per litre)",
+      "grams_per_liter": 54.1,
+      "range_g_per_l": null,
+      "source_url": "https://www.oxo.com/media/wysiwyg/PDF_Files/Brew_8718800_8CupCoffeeMaker_Manual_M03_Web.pdf"
+    },
+    {
+      "id": "fellow-aiden-medium-dark",
+      "label": "Fellow Aiden Medium and Dark Roast profiles (1:16)",
+      "grams_per_liter": 62.5,
+      "range_g_per_l": null,
+      "source_url": "https://help.fellowproducts.com/hc/en-us/articles/29539043135515-What-are-the-pre-installed-brew-profiles-Aiden-offers"
+    },
+    {
+      "id": "fellow-aiden-light",
+      "label": "Fellow Aiden Light Roast profile (1:17)",
+      "grams_per_liter": 58.8,
+      "range_g_per_l": null,
+      "source_url": "https://help.fellowproducts.com/hc/en-us/articles/29539043135515-What-are-the-pre-installed-brew-profiles-Aiden-offers"
+    }
+  ],
+  "cups": [
+    {
+      "id": "coffee-maker-cup",
+      "label": "Coffee-maker cup (Moccamaster)",
+      "ml": 125,
+      "source_url": "https://www.williams-sonoma.com/netstorage/pdf/Technivorm-Moccamaster-KBG-Select-Manual.pdf"
+    },
+    {
+      "id": "five-oz-cup",
+      "label": "5 fl oz machine cup (OXO, Fellow Aiden)",
+      "ml": 147.9,
+      "source_url": "https://www.oxo.com/media/wysiwyg/PDF_Files/Brew_8718800_8CupCoffeeMaker_Manual_M03_Web.pdf"
+    },
+    {
+      "id": "us-cup",
+      "label": "US cup",
+      "ml": 236.6,
+      "source_url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+    }
+  ],
+  "tablespoon_grams": {
+    "value": null,
+    "note": "No manufacturer, standards body or government source we found states a gram weight for a tablespoon of ground coffee, and America's Test Kitchen says ground coffee's weight per volume changes with roast and grind. Weigh the coffee on a kitchen scale; if you only have a spoon, use your own machine's scoop chart.",
+    "source_url": "https://www.americastestkitchen.com/equipment_reviews/2461-best-coffee-makers-automatic-drip"
+  }
+}

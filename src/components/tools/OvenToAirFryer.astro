@@ -1,0 +1,64 @@
+---
+// Shows each maker's published conversion side by side; no blended "rule of thumb".
+interface Rule { id: string; maker: string; applies_to: string; temp_change_f: number | null; temp_change_range_f?: [number, number]; time_factor: number | null; time_factor_range?: [number, number]; time_note?: string | null; quote?: string; source_url: string }
+interface Data { rules: Rule[]; min_temp_f: number | null; max_temp_f: number | null; temp_limits_source_url?: string }
+import { linkable } from '../../lib/site';
+const { data } = Astro.props as { data: Data };
+const rules = data.rules.map((r) => ({ ...r, href: linkable(r.source_url) }));
+---
+
+<section class="calc" id="calc" aria-labelledby="calc-h">
+  <h2 id="calc-h">Convert an oven recipe</h2>
+  <form class="calc-grid" onsubmit="return false">
+    <label>Oven temperature <input name="temp" type="number" inputmode="decimal" step="5" value="400" /></label>
+    <label>Unit
+      <select name="unit"><option value="F">°F</option><option value="C">°C</option></select>
+    </label>
+    <label>Oven time, minutes <input name="minutes" type="number" inputmode="decimal" min="1" step="1" value="20" /></label>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <ul class="rules" data-o="rows"></ul>
+    <p class="calc-small" data-o="limit"></p>
+    <p class="calc-small">Start checking early: these are the makers' starting points, not guarantees. Cook meat to a safe internal temperature checked with a thermometer.</p>
+  </div>
+  <noscript><p>This calculator needs JavaScript. Each maker's rule is in the table below.</p></noscript>
+</section>
+
+<script is:inline define:vars={{ rules, minF: data.min_temp_f, maxF: data.max_temp_f }}>
+  (() => {
+    const f = document.querySelector('#calc form'), o = (k) => document.querySelector(`#calc [data-o="${k}"]`);
+    const toC = (x) => Math.round(((x - 32) * 5) / 9), toF = (x) => Math.round((x * 9) / 5 + 32);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+    const run = () => {
+      const t = +f.temp.value, m = +f.minutes.value; if (!(t > 0) || !(m > 0)) return;
+      const ovenF = f.unit.value === 'C' ? toF(t) : t;
+      let clamped = false;
+      o('rows').innerHTML = rules.map((r) => {
+        const clamp = (x) => { if (maxF && x > maxF) { clamped = true; return maxF; } if (minF && x < minF) { clamped = true; return minF; } return x; };
+        const show = (x) => (f.unit.value === 'C' ? `${toC(x)}°C` : `${x}°F`);
+        let temp = '—';
+        if (r.temp_change_range_f) {
+          const lo = show(clamp(ovenF + r.temp_change_range_f[0])), hi = show(clamp(ovenF + r.temp_change_range_f[1]));
+          temp = lo === hi ? lo : `${lo} to ${hi}`;
+        }
+        else if (r.temp_change_f !== null) temp = show(clamp(ovenF + r.temp_change_f));
+        const time = r.time_factor_range
+          ? `about ${Math.round(m * r.time_factor_range[0])}–${Math.round(m * r.time_factor_range[1])} min`
+          : r.time_factor !== null ? `about ${Math.round(m * r.time_factor)} min` : esc(r.time_note || '—');
+        const name = r.href ? `<a href="${esc(r.href)}">${esc(r.maker)}</a>` : esc(r.maker);
+        return `<li><p class="rule-maker"><strong>${name}</strong> <span class="calc-small">${esc(r.applies_to)}</span></p><p><span class="rule-k">Temp</span> <strong>${temp}</strong></p><p><span class="rule-k">Time</span> ${r.time_factor_range || r.time_factor !== null ? `<strong>${time}</strong>` : `<span class="calc-small">${time}</span>`}</p></li>`;
+      }).join('');
+      o('limit').textContent = clamped ? `Capped at the air fryers' range of ${minF}–${maxF}°F.` : '';
+    };
+    f.addEventListener('input', run);
+    run();
+  })();
+</script>
+
+<style is:global>
+  .calc .rules { list-style: none; margin: 0; padding: 0; }
+  .calc .rules li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .calc .rules li:last-child { border-bottom: 0; }
+  .calc .rules p { margin: 0.15rem 0; }
+  .calc .rule-k { display: inline-block; min-width: 3.2rem; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+</style>

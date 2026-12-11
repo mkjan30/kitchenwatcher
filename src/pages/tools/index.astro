@@ -1,0 +1,11 @@
+---
+import SectionIndex from '../../components/SectionIndex.astro';
+import { published, urlFor } from '../../lib/site';
+
+const items = (await published('tools')).map((t) => ({
+  url: urlFor(t), title: t.data.title, description: t.data.description, category: t.data.hub ?? 'other',
+}));
+---
+
+<SectionIndex title="Kitchen calculators: cost, ratios and cooking times" heading="Kitchen calculators" path="/tools/" items={items}
+  dek="Calculators for running costs, rice and coffee ratios, oven to air fryer conversions and pressure cooker times. Every number comes from a manufacturer chart or a published standard, cited on the page." />

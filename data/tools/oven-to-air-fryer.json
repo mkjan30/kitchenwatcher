@@ -1,0 +1,45 @@
+{
+  "rules": [
+    {
+      "id": "ninja",
+      "maker": "SharkNinja",
+      "applies_to": "Ninja AF100-series air fryers (AF101)",
+      "temp_change_f": -25,
+      "time_factor": null,
+      "time_note": "Ninja gives no time change. Its owner's guide says to check food frequently to avoid overcooking.",
+      "quote": "To convert recipes from your conventional oven, reduce the temperature of the Air Fryer by 25°F. Check food frequently to avoid overcooking.",
+      "source_url": "https://news.lincc.org/sites/default/files/lot-manuals/Air%20Fryer%20Ninja%20AF100%20series%20owner's%20manual%20and%20quick%20start%20guide.pdf"
+    },
+    {
+      "id": "cosori",
+      "maker": "COSORI",
+      "applies_to": "COSORI TurboBlaze 6-Quart (CAF-DC601)",
+      "temp_change_f": -25,
+      "time_factor": 0.8,
+      "time_note": "Cut the time by 20%. COSORI gives the temperature drop as 25°F to 50°F; 25°F is the figure in its own worked example (350°F for 20 min becomes 325°F for 16 min). Written for baking recipes.",
+      "quote": "lower the temperature by 25°–50°F and cut the cooking time down by 20%",
+      "source_url": "https://cosori.com/cdn/shop/files/TURBOBLAZE_RECIPE_BOOK-compressed.pdf",
+      "temp_change_range_f": [
+        -50,
+        -25
+      ]
+    },
+    {
+      "id": "instant",
+      "maker": "Instant Pot UK (Instant Pot Brands)",
+      "applies_to": "Instant air fryers, per the Instant Pot UK conversion guide (no model named)",
+      "temp_change_f": -36,
+      "time_factor": null,
+      "time_note": "Fresh food: 20°C lower (a 36°F difference) and around 20–25% less time. Frozen food: same temperature, around 50% less time. Check food a few minutes before the converted time ends.",
+      "quote": "As a general rule, reduce the oven temperature by 20°C and reduce the cooking time by around 20–25% for fresh food.",
+      "source_url": "https://instantpot.co.uk/air-frying-101-how-to-convert-oven-cooking-times-to-your-air-fryer/",
+      "time_factor_range": [
+        0.75,
+        0.8
+      ]
+    }
+  ],
+  "min_temp_f": 90,
+  "max_temp_f": 450,
+  "temp_limits_source_url": "https://gzhls.at/blob/ldb/0/6/c/7/22761b5abde20ce024eda92efce24df3a593.pdf"
+}

@@ -1,0 +1,23 @@
+{
+  "rate": {
+    "cents_per_kwh": 18.17,
+    "label": "US average residential price, September 2026",
+    "source_url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+    "note": "Preliminary: EIA says 2026 values are preliminary estimates. From Electric Power Monthly Table 5.6.A released November 24, 2026; the next release is due December 23, 2026."
+  },
+  "appliances": [
+    { "id": "air-fryer-ninja-af101", "label": "Air fryer, Ninja AF101 (4 qt)", "watts": 1550, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 20, "source_url": "https://images.thdstatic.com/catalog/pdfImages/30/306d6307-84f8-4258-a9c5-d98b9f3983b2.pdf" },
+    { "id": "air-fryer-instant-vortex-plus-6qt", "label": "Air fryer, Instant Vortex Plus (6 qt)", "watts": 1700, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 15, "source_url": "https://embed.widencdn.net/download/worldkitchen/h3ykivbmnv/140-3006-01_IB_VortexPlusAF_6Qt_SS_US_Manual_R10-FINAL-05-21-2024_LoRes.pdf?u=twfrp7" },
+    { "id": "air-fryer-cosori-turboblaze", "label": "Air fryer, Cosori TurboBlaze (6 qt)", "watts": 1725, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 10, "source_url": "https://cosori.com/cdn/shop/files/TurboBlaze_Manual_US.pdf" },
+    { "id": "induction-duxtop-9600ls", "label": "Induction burner, Duxtop 9600LS (level 10)", "watts": 1800, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 30, "source_url": "https://concordlibrary.org/uploads/library-of-things/InductionBurnerManual20240408-2.pdf" },
+    { "id": "induction-nuwave-pic-flex", "label": "Induction burner, Nuwave PIC Flex (default 1,300 W)", "watts": 1300, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 30, "source_url": "https://cdn.shopify.com/s/files/1/0730/0658/0005/files/BM30501-Rev07-08-17-22-CB_WEBSITE.pdf" },
+    { "id": "microwave-toshiba-em131a5c-bs", "label": "Microwave, Toshiba EM131A5C-BS (1.2 cu ft)", "watts": 1550, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 5, "source_url": "https://images.homedepot-static.com/catalog/pdfImages/fb/fb6df202-147c-4227-8107-017db04f8ed2.pdf" },
+    { "id": "microwave-breville-bmo650", "label": "Microwave, Breville Compact Wave Soft Close BMO650", "watts": 1350, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 5, "source_url": "https://assets.breville.com/BMO650/BMO650_USCM_IB_L24_LR.pdf" },
+    { "id": "rice-cooker-zojirushi-ns-zcc10", "label": "Rice cooker, Zojirushi NS-ZCC10 (5.5 cup)", "watts": 680, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 55, "source_url": "https://store.zojirushi.com/cdn/shop/files/ns-zcc_en.pdf" },
+    { "id": "rice-cooker-cuckoo-cr-0655f", "label": "Rice cooker, Cuckoo CR-0655F (6 cup)", "watts": 580, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 53, "source_url": "https://cuckooamerica.com/cdn/shop/files/CR-0655F_User_Manual.pdf" },
+    { "id": "pressure-cooker-instant-pot-duo-plus-6qt", "label": "Electric pressure cooker, Instant Pot Duo Plus V4 (6 qt)", "watts": 1000, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 10, "source_url": "https://embed.widencdn.net/download/worldkitchen/etzyy5wat7/112-0169-01_113-0058-01_IB_DuoPlusV4_US_Manual_R24-FINAL-06-30-2025_LoRes.pdf?u=twfrp7" },
+    { "id": "coffee-maker-ninja-ce251", "label": "Drip coffee maker, Ninja CE251 (12 cup)", "watts": 1100, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 15, "source_url": "https://images.thdstatic.com/catalog/pdfImages/da/da60176b-126f-490a-b1a4-f1bd1654c887.pdf" },
+    { "id": "espresso-breville-bambino", "label": "Espresso machine, Breville Bambino BES450", "watts": 1560, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 5, "source_url": "https://assets.breville.com/BES450/BES450_USCM_IB_M26_LR.pdf" },
+    { "id": "toaster-breville-bta720xl", "label": "Toaster, Breville BTA720XL (2 slice)", "watts": 900, "watts_basis": "rated input (manufacturer spec)", "default_minutes": 3, "source_url": "https://assets.breville.com/BTA720/BTA720_BTA730_USCM_IB_F26_LR.pdf" }
+  ]
+}

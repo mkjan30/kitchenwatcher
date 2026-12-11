@@ -1,0 +1,55 @@
+---
+// Water = rice volume × the maker's water-to-rice ratio (by volume). Rice-cooker cups are 180 ml, not 236.6 ml.
+interface Cup { id: string; label: string; ml: number; source_url: string }
+interface Type { id: string; label: string; water_per_rice: number; basis?: string; setting?: string | null; note?: string | null }
+interface Chart { id: string; label: string; note?: string; source_url: string; types: Type[] }
+interface Data { cups: Cup[]; charts: Chart[] }
+import { linkable } from '../../lib/site';
+const { data } = Astro.props as { data: Data };
+const charts = data.charts.map((c) => ({ ...c, href: linkable(c.source_url) }));
+const c0 = charts[0];
+---
+
+<section class="calc" id="calc" aria-labelledby="calc-h">
+  <h2 id="calc-h">How much water for your rice</h2>
+  <form class="calc-grid" onsubmit="return false">
+    <label>Maker's chart
+      <select name="chart">{data.charts.map((c) => <option value={c.id}>{c.label}</option>)}</select>
+    </label>
+    <label>Rice type
+      <select name="type">{c0?.types.map((t) => <option value={t.id}>{t.label}</option>)}</select>
+    </label>
+    <label>Amount of rice <input name="amount" type="number" inputmode="decimal" min="0.25" step="0.25" value="2" /></label>
+    <label>Measured in
+      <select name="cup">{data.cups.map((c) => <option value={c.id}>{c.label} ({c.ml} ml)</option>)}</select>
+    </label>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <p>Water: <span class="calc-big" data-o="ml">–</span> <span class="calc-small" data-o="alt"></span></p>
+    <p data-o="setting"></p>
+    <p class="calc-small"><span data-o="note"></span> Source: <a data-o="src" href={c0?.href ?? undefined}>maker's chart</a>. If your pot has water lines, the lines for your own cooker come first.</p>
+  </div>
+  <noscript><p>This calculator needs JavaScript. The ratios it uses are in the table below.</p></noscript>
+</section>
+
+<script is:inline define:vars={{ charts, cups: data.cups }}>
+  (() => {
+    const f = document.querySelector('#calc form'), o = (k) => document.querySelector(`#calc [data-o="${k}"]`);
+    const us = cups.find((c) => c.id === 'us-cup'), rc = cups.find((c) => c.id === 'rice-cooker-cup');
+    const chart = () => charts.find((c) => c.id === f.chart.value) || charts[0];
+    const fill = () => { f.type.innerHTML = chart().types.map((t) => `<option value="${t.id}">${t.label}</option>`).join(''); };
+    const run = () => {
+      const c = chart(), t = c.types.find((x) => x.id === f.type.value) || c.types[0], cup = cups.find((x) => x.id === f.cup.value);
+      const n = +f.amount.value; if (!(n > 0) || !t || !cup) return;
+      const water = n * cup.ml * t.water_per_rice;
+      o('ml').textContent = Math.round(water) + ' ml';
+      o('alt').textContent = [us && `≈ ${(water / us.ml).toFixed(2)} US cups`, rc && `≈ ${(water / rc.ml).toFixed(2)} rice-cooker cups`].filter(Boolean).join(' · ');
+      o('setting').textContent = `Ratio ${t.water_per_rice} : 1 water to rice by volume` + (t.setting ? `, on the ${t.setting} setting.` : '.');
+      o('note').textContent = t.note || c.note || '';
+      if (c.href) o('src').href = c.href; else o('src').removeAttribute('href');
+    };
+    f.chart.addEventListener('change', () => { fill(); run(); });
+    f.addEventListener('input', run);
+    run();
+  })();
+</script>

@@ -7,7 +7,7 @@ export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const CONTENT = join(ROOT, 'src/content');
 export const DIST = join(ROOT, 'dist');
 export const SITE = 'https://kitchenwatcher.com';
-export const COLLECTIONS = ['reviews', 'best', 'vs', 'smart-kitchen', 'recipes', 'guides', 'deals'];
+export const COLLECTIONS = ['reviews', 'best', 'vs', 'smart-kitchen', 'recipes', 'guides', 'tools', 'deals'];
 
 export const products = () => JSON.parse(readFileSync(join(ROOT, 'data/products.json'), 'utf8'));
 

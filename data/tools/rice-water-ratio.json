@@ -1,0 +1,82 @@
+{
+  "cups": [
+    {
+      "id": "rice-cooker-cup",
+      "label": "Rice-cooker cup (the one in the box)",
+      "ml": 180,
+      "source_url": "https://store.zojirushi.com/cdn/shop/files/ns-zcc_en.pdf"
+    },
+    {
+      "id": "us-cup",
+      "label": "US cup",
+      "ml": 236.6,
+      "source_url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+    }
+  ],
+  "charts": [
+    {
+      "id": "zojirushi-micom",
+      "label": "Zojirushi micom models (FAQ chart)",
+      "note": "Zojirushi FAQ Q19: measure grain and water with the cup that came with the cooker. Zojirushi says these ratios will not work with its conventional (one-switch) cookers, which are built mainly for short/medium-grain white rice.",
+      "source_url": "https://store.zojirushi.com/pages/faq-rice-cookers",
+      "types": [
+        {
+          "id": "long-grain-white",
+          "label": "Long-grain white",
+          "water_per_rice": 1.25,
+          "basis": "by volume",
+          "setting": "Mixed",
+          "note": "FAQ Q19: \"For every cup of rice, use 1-1/4 cups of water and use the 'Mixed rice' setting.\""
+        },
+        {
+          "id": "wild-rice",
+          "label": "Wild rice",
+          "water_per_rice": 1.5,
+          "basis": "by volume",
+          "setting": "Brown",
+          "note": "FAQ Q19: 1-1/2 cups of water per cup of wild rice on the Brown rice setting."
+        },
+        {
+          "id": "quinoa",
+          "label": "Quinoa (not a rice, listed in the same chart)",
+          "water_per_rice": 1.25,
+          "basis": "by volume",
+          "setting": "Quick",
+          "note": "FAQ Q19: 1-1/4 cups of water per cup of quinoa on the Quick setting."
+        }
+      ]
+    },
+    {
+      "id": "zojirushi-no-brown-setting",
+      "label": "Zojirushi cookers without a BROWN setting (brown rice recipe page)",
+      "note": "For cookers with a BROWN setting, Zojirushi says fill to the BROWN water line instead. Without one: keep rice to 2/3 of the cooker's capacity to prevent overflowing, soak 30 minutes, then press Start.",
+      "source_url": "https://store.zojirushi.com/pages/rice-cooker-recipes/brown-rice",
+      "types": [
+        {
+          "id": "short-grain-brown",
+          "label": "Short-grain brown",
+          "water_per_rice": 1.5,
+          "basis": "by volume",
+          "setting": "No BROWN setting: soak 30 min, then regular cook",
+          "note": "Recipe page: 1-1/2 times the water to rice with the same cup (2 cups rice, 3 cups water); slightly more water for a softer texture."
+        }
+      ]
+    },
+    {
+      "id": "hamilton-beach-37548",
+      "label": "Hamilton Beach 37548 (grain cooking chart)",
+      "note": "Chart is based on measuring grain and water with the 6 oz (177 ml) rice cup provided. The manual's rice chart (long grain white, long grain brown, arborio, basmati, jasmine, sushi) gives no ratio: it says fill to the pan line matching your cups, so those rows are not in the calculator.",
+      "source_url": "https://useandcares.hamiltonbeach.com/files/840264200.pdf",
+      "types": [
+        {
+          "id": "quinoa",
+          "label": "Quinoa (not a rice, from the grain chart)",
+          "water_per_rice": 1,
+          "basis": "by volume",
+          "setting": "Whole Grain",
+          "note": "Grain chart: maximum 7 cups (1.24 L) quinoa with 7 cups (1.24 L) water, 58-60 min, rinse quinoa before cooking."
+        }
+      ]
+    }
+  ]
+}

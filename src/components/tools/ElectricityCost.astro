@@ -1,0 +1,55 @@
+---
+// kWh = watts × minutes ÷ 60 ÷ 1000; cost = kWh × rate. Rated watts are a ceiling: thermostats cycle, so real use is lower.
+interface Appliance { id: string; label: string; watts: number; watts_basis?: string; default_minutes: number; source_url: string }
+interface Data { rate: { cents_per_kwh: number; label: string; source_url: string; note?: string }; appliances: Appliance[] }
+import { linkable } from '../../lib/site';
+const { data } = Astro.props as { data: Data };
+const apps = data.appliances.map((a) => ({ ...a, href: linkable(a.source_url) }));
+const first = apps[0];
+---
+
+<section class="calc" id="calc" aria-labelledby="calc-h">
+  <h2 id="calc-h">Work out the running cost</h2>
+  <form class="calc-grid" onsubmit="return false">
+    <label>Appliance
+      <select name="appliance">
+        {data.appliances.map((a) => <option value={a.id}>{a.label} ({a.watts.toLocaleString('en-US')} W)</option>)}
+        <option value="custom">Other: type the wattage</option>
+      </select>
+    </label>
+    <label>Watts <input name="watts" type="number" inputmode="decimal" min="1" step="1" value={first?.watts} /></label>
+    <label>Minutes per use <input name="minutes" type="number" inputmode="decimal" min="0" step="1" value={first?.default_minutes} /></label>
+    <label>Uses per week <input name="uses" type="number" inputmode="decimal" min="0" step="1" value="3" /></label>
+    <label>Price, cents per kWh <input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value={data.rate.cents_per_kwh} /></label>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <p>Per use: <span class="calc-big" data-o="use">–</span> <span class="calc-small" data-o="kwh"></span></p>
+    <p>Per month: <strong data-o="month">–</strong> · Per year: <strong data-o="year">–</strong></p>
+    <p class="calc-small">Wattage source: <a data-o="src" href={first?.href ?? undefined}>{first?.href ? "maker's spec" : "maker's manual (in Sources below)"}</a>. Default price: {data.rate.label} (<a href={data.rate.source_url}>EIA</a>). Use the price on your own bill for your real cost.</p>
+  </div>
+  <noscript><p>This calculator needs JavaScript. The formula: watts × minutes ÷ 60,000 = kWh per use; kWh × your price per kWh = cost.</p></noscript>
+</section>
+
+<script is:inline define:vars={{ apps }}>
+  (() => {
+    const f = document.querySelector('#calc form'), o = (k) => document.querySelector(`#calc [data-o="${k}"]`);
+    const usd = (c) => '$' + (c / 100).toFixed(c < 100 ? 3 : 2);
+    const run = () => {
+      const w = +f.watts.value, m = +f.minutes.value, u = +f.uses.value, r = +f.rate.value;
+      if (!(w > 0) || !(m >= 0) || !(r >= 0)) return;
+      const kwh = (w * m) / 60000, use = kwh * r;
+      o('use').textContent = usd(use);
+      o('kwh').textContent = `(${kwh.toFixed(3)} kWh)`;
+      o('month').textContent = usd((use * u * 52) / 12);
+      o('year').textContent = usd(use * u * 52);
+    };
+    f.appliance.addEventListener('change', () => {
+      const a = apps.find((x) => x.id === f.appliance.value);
+      if (a) { f.watts.value = a.watts; f.minutes.value = a.default_minutes; if (a.href) { o('src').href = a.href; o('src').textContent = "maker's spec"; } else { o('src').removeAttribute('href'); o('src').textContent = "maker's manual (in Sources below)"; } }
+      else { f.watts.value = ''; f.watts.focus(); o('src').removeAttribute('href'); o('src').textContent = 'the label on your appliance'; }
+      run();
+    });
+    f.addEventListener('input', run);
+    run();
+  })();
+</script>

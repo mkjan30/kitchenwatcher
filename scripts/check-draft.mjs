@@ -9,14 +9,14 @@ const yaml = require('js-yaml');
 const { compile } = await import(ROOT + '/node_modules/@mdx-js/mdx/index.js');
 
 const HANDS_ON = /\b(I|we) (tested|measured|timed|cooked|baked|fried|brewed|pulled a shot|used it|tried it|unboxed|owned)\b|\bin (my|our) (kitchen|testing|tests|lab)\b|\bafter (\d+|a few|two|three|several) (days|weeks|months) of (use|using|testing)\b|\bour (test results|testing showed|tests showed)\b/i;
-const ALLOWED = ['title', 'description', 'author', 'published', 'updated', 'primary_keyword', 'secondary_keywords', 'draft',
+const ALLOWED = ['tool', 'title', 'description', 'author', 'published', 'updated', 'primary_keyword', 'secondary_keywords', 'draft',
   'hero', 'hero_alt', 'hero_credit', 'hero_credit_url', 'hero_license', 'hero_license_url', 'hero_caption',
   'sources', 'brief', 'faq', 'product_id', 'hub', 'pros', 'cons', 'verdict', 'category', 'products'];
 const GENERIC_H2 = /^## (What owners report|Who should buy it.*|Related|Recalls|Alternatives|Price|Specs and price|Price and availability|What independent tests found|Specs, measurements and price|Specs and measurements)\s*$/gm;
 
 // Linkable = static pages + every content page + URLs queued as batch-N in content/queue.md.
 const LINKABLE = new Set(['/', '/how-we-research/', '/about/', '/affiliate-disclosure/', '/contact/', '/privacy/', '/authors/maksud/']);
-for (const d of ['reviews', 'best', 'vs', 'guides', 'smart-kitchen']) {
+for (const d of ['reviews', 'best', 'vs', 'guides', 'smart-kitchen', 'tools']) {
   if (!existsSync(`${CONTENT}/${d}`)) continue;
   for (const f of readdirSync(`${CONTENT}/${d}`).filter((x) => x.endsWith('.mdx'))) {
     const slug = f.replace(/\.mdx$/, '');
