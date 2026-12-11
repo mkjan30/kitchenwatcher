@@ -67,6 +67,12 @@ import Newsletter from '../components/Newsletter.astro';
     <h1>{d.title}</h1>
     <p class="dek">{d.description}</p>
     <PageMeta author={author} published={d.published} updated={d.updated} />
+    {'short_answer' in d && d.short_answer && (
+      <aside class="short-answer" aria-labelledby="short-answer-h">
+        <p class="short-answer-label" id="short-answer-h">Short answer</p>
+        <p>{d.short_answer}</p>
+      </aside>
+    )}
     <ResearchNote subject={entry.collection === 'best' ? 'the products on this list' : entry.collection === 'vs' ? 'either product' : productRef ? `the ${getProduct(productRef).name}` : 'the products discussed here'} />
     {d.hero && d.hero_alt && <HeroFigure src={d.hero} alt={d.hero_alt} credit={d.hero_credit} creditUrl={d.hero_credit_url} license={d.hero_license} licenseUrl={d.hero_license_url} caption={d.hero_caption} />}
     {ranked.length > 0 && (
@@ -86,3 +92,9 @@ import Newsletter from '../components/Newsletter.astro';
     <AuthorBox author={author} />
   </article>
 </Base>
+
+<style>
+  .short-answer { border: 2px solid var(--accent); border-radius: var(--radius); padding: 0.9rem 1.1rem; margin-block: 1.25rem 0.5rem; background: var(--accent-soft); }
+  .short-answer p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+  .short-answer .short-answer-label { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+</style>

@@ -54,6 +54,9 @@ for (const e of live) {
   if (/MEASURE:/.test(raw)) fail(where, 'MEASURE placeholder left in a live page (we do not test hands-on; cite a source or cut it)');
   if (/VERIFY:/.test(raw)) fail(where, 'VERIFY comment left in a live page: confirm the claim against its source, then remove it');
   // We don't test hands-on (CLAUDE.md). Catch first-hand phrasing; owner reports must be attributed.
+  const sa = typeof e.data.short_answer === 'string' ? e.data.short_answer : '';
+  if (sa && sa.split(/\s+/).length > 55) fail(where, `short_answer is ${sa.split(/\s+/).length} words (max 55)`);
+  if (HANDS_ON.test(sa)) fail(where, `short_answer implies hands-on use: "${sa.match(HANDS_ON)[0]}"`);
   const handsOn = e.body.match(HANDS_ON);
   if (handsOn) fail(where, `implies hands-on use: "${handsOn[0]}"`);
   if (links.length < 3) fail(where, `${links.length} internal links in body, need ≥3`);

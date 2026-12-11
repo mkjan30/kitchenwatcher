@@ -31,6 +31,7 @@ workers/price-watch/         # scraper, D1 schema, alert sender
 - Reviews additionally: `product_id` (must exist in products.json), `pros[]`, `cons[]`, `verdict` (one sentence). No self-assigned score.
 - Recipes are paused: a recipe needs someone to cook it. Don't draft or publish recipes until PLAN.md says otherwise. (Schema kept: `appliance`, `product_id`, `prep_min`, `cook_min`, `servings`, `ingredients[]`, `steps[]`, Recipe JSON-LD.)
 - First 60 words answer the query directly. No "In this article we will…".
+- Guides and vs pages also need `short_answer` (shown in a "Short answer" box at the top): 1–2 sentences, ≤55 words, only facts already sourced on the page, no prices. Required before `draft: false`.
 - Every review/guide has a comparison table. Each number in it is either a manufacturer spec (labeled "manufacturer spec") or a third-party measurement credited to its source with a link on the page. Never invent, estimate or average a number.
 - Minimum 3 internal links out. Page must be linked from its hub (`/best/{category}/`) before it leaves draft. Build fails on orphans.
 - Never state or imply hands-on use: no "I tested", "in my kitchen", "after two weeks of use", no invented anecdotes. Owner experiences are attributed ("owners on Reddit report…" with a link). Lint blocks common hands-on phrases on live pages.

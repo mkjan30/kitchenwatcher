@@ -32,6 +32,8 @@ const base = ({ image }: SchemaContext) => ({
   hero_caption: z.string().min(1).optional(),
   // Reader questions, answered only from facts sourced on the page. Rendered as an FAQ section + FAQPage JSON-LD.
   faq: z.array(z.object({ q: z.string().min(1), a: z.string().min(1) }).strict()).optional(),
+  // One or two answer-first sentences shown in a "Short answer" box at the top (guides, vs). Only facts already sourced on the page.
+  short_answer: z.string().min(20).max(320).optional(),
   // Every URL actually read for this page. Required (≥2) before a page goes live.
   sources: z.array(z.string().url()).min(2).optional(),
   // Editor's brief: comparison-table columns, notes, and claims still to verify against sources.
@@ -91,7 +93,7 @@ const vs = defineCollection({
     z
       .object({ ...base(c), products: z.tuple([productId, productId]) })
       .strict()
-      .superRefine(gate(['sources'])),
+      .superRefine(gate(['sources', 'short_answer'])),
 });
 
 // Explainers use the Guide layout; a smart-kitchen page about one device may name it.
@@ -103,7 +105,7 @@ const guideFields = {
 
 const guides = defineCollection({
   loader: mdx('guides'),
-  schema: (c) => z.object({ ...base(c), ...guideFields }).strict().superRefine(gate(['sources'])),
+  schema: (c) => z.object({ ...base(c), ...guideFields }).strict().superRefine(gate(['sources', 'short_answer'])),
 });
 
 const smartKitchen = defineCollection({
