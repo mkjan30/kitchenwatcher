@@ -13,7 +13,7 @@ import Faq from '../components/Faq.astro';
 import type { MarkdownHeading } from 'astro';
 import Sources from '../components/Sources.astro';
 import { published } from '../lib/site';
-import { abs, articleLd, authorOf, faqLd, getProduct, hubCrumb, iso, reviewFor, urlFor } from '../lib/site';
+import { abs, articleLd, authorOf, categoryCrumb, faqLd, getProduct, hubCrumb, iso, reviewFor, urlFor } from '../lib/site';
 
 type Entry = CollectionEntry<'guides' | 'smart-kitchen' | 'vs' | 'best'>;
 interface Props { entry: Entry; headings?: MarkdownHeading[] }
@@ -58,7 +58,8 @@ ld.push(...faqLd(faq));
 const tocExtra = faq?.length ? [{ slug: 'faq', text: 'Frequently asked questions' }] : [];
 
 const productRef = 'product_id' in d ? d.product_id : entry.collection === 'vs' ? entry.data.products[0] : undefined;
-const crumbs = [...(productRef && entry.collection !== 'best' ? [hubCrumb(productRef)] : []), { name: d.title, path }];
+const hub = 'hub' in d ? d.hub : undefined;
+const crumbs = [...(entry.collection === 'best' ? [] : productRef ? [hubCrumb(productRef)] : hub ? [categoryCrumb(hub)] : []), { name: d.title, path }];
 import Newsletter from '../components/Newsletter.astro';
 ---
 

@@ -97,10 +97,8 @@ export const urlFor = (e: CollectionEntry<Exclude<CollectionKey, 'authors'>>): s
   }
 };
 
-export const hubCrumb = (productId: string) => {
-  const c = getProduct(productId).category;
-  return { name: `Best ${c.replace(/-/g, ' ')}`, path: `/best/${c}/` };
-};
+export const categoryCrumb = (c: string) => ({ name: `Best ${c.replace(/-/g, ' ')}`, path: `/best/${c}/` });
+export const hubCrumb = (productId: string) => categoryCrumb(getProduct(productId).category);
 
 export const articleLd = (e: { data: { title: string; description: string; published: Date; updated: Date; hero?: { src: string } } }, author: CollectionEntry<'authors'>, path: string) => ({
   '@type': 'Article',
