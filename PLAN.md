@@ -85,6 +85,22 @@ Cloudflare DNS/HTTPS, single canonical host, sitemap, robots allowing AI crawler
 | Threshold | 10k sessions/mo, 2k subscribers | ~Sep 2027 |
 Miss a gate → extend the phase. Never skip a gate for a date.
 
+## International expansion (future phase, approved 2026-12-15; not started)
+Goal: more countries and more ways to earn. English only until the start gate is met.
+- **Start gate (Spanish test):** ≥60% of submitted pages indexed in GSC for 4 weeks running, no manual action, and a fluent Spanish reviewer found. First check: ~Jan 9, 2027. Miss → stay English only, re-check monthly.
+- **Step 1, English countries (no gate):** add UK models, 230 V notes and UK recall sources to existing pages that already get UK impressions. No separate UK pages.
+- **Step 2, Spanish test:** ~15 pages under `/es/`, picked from pages with impressions. Cleaning, safety and how-to guides first (least tied to US models and prices). Why Spanish: one Spanish query already shows us (freidoras de aire), and US Spanish speakers buy the products we cover.
+- **Decision after 2–3 months:** continue only if ≥60% of the `/es/` pages are indexed and they get clicks. Miss → stop adding languages.
+- **Step 3, next languages, one at a time, same test:** German (products sold there, 230 V), then Portuguese for Brazil. Others by GSC country data.
+
+Rules for every language:
+- Each language has its own URLs, with `hreflang` both ways plus `x-default`, self-canonicals, translated slugs, titles and schema.
+- Never redirect or swap language by IP or browser setting. Show a dismissible "read this in your language" bar only where a translated page exists, plus a language menu in the header.
+- No bulk machine translation. A fluent human checks every page before `draft: false`; safety and recall pages also re-check the local authority (e.g. EU Safety Gate), not just CPSC.
+- Adapt, don't just translate: products sold in that market, local voltage, units, currency and recalls. All CLAUDE.md sourcing rules apply.
+- Each country needs its own affiliate program sign-up; apply only once that market sends steady clicks.
+- Before step 2: add `/es/` to the URL rules in CLAUDE.md and the keywords to the cluster list above.
+
 ## KPIs (working targets; revise at month 3)
 | KPI | M3 | M6 | M9 | M12 |
 |---|---|---|---|---|
