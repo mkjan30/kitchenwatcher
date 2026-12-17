@@ -28,3 +28,6 @@ pnpm-debug.log*
 # service-account keys (Indexing API) never go in the repo
 *-sa.json
 *serviceaccount*.json
+
+# Outreach lists hold third-party contact details; keep them local (repo is public)
+content/outreach/
