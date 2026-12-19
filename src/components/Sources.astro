@@ -1,7 +1,15 @@
 ---
+import { SITE } from '../lib/site';
 // "Sources" list at the end of research pages, from frontmatter sources[].
 interface Props { urls?: string[] }
 const { urls = [] } = Astro.props;
+// Amazon requires our store ID on every link to an Amazon product page, citations included.
+const link = (u: string) => {
+  const url = new URL(u);
+  if (url.hostname !== 'www.amazon.com' || !SITE.amazonTag) return { href: u, rel: 'noopener' };
+  url.searchParams.set('tag', SITE.amazonTag);
+  return { href: url.href, rel: 'sponsored nofollow noopener' };
+};
 const label = (u: string) => {
   const { hostname, pathname } = new URL(u);
   return `${hostname.replace(/^www\./, '')}${pathname.length > 1 ? pathname.replace(/\/$/, '') : ''}`;
@@ -11,7 +19,7 @@ const label = (u: string) => {
 {urls.length > 0 && (
   <section class="sources" aria-labelledby="sources-h">
     <h2 id="sources-h">Sources</h2>
-    <ol>{urls.map((u) => <li><a href={u} rel="noopener">{label(u)}</a></li>)}</ol>
+    <ol>{urls.map((u) => <li><a {...link(u)}>{label(u)}</a></li>)}</ol>
   </section>
 )}
 

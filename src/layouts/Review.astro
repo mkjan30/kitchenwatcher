@@ -11,7 +11,6 @@ import Faq from '../components/Faq.astro';
 import type { MarkdownHeading } from 'astro';
 import ResearchNote from '../components/ResearchNote.astro';
 import Sources from '../components/Sources.astro';
-import PriceWatch from '../components/PriceWatch.astro';
 import AuthorBox from '../components/AuthorBox.astro';
 import { iconSvg } from '../components/kitchen-icons';
 import { abs, aboutLd, articleLd, authorOf, faqLd, getProduct, hubCrumb, urlFor } from '../lib/site';
@@ -45,7 +44,6 @@ import Newsletter from '../components/Newsletter.astro';
     <Toc headings={headings} extra={tocExtra} />
     <slot />
     <Faq faq={d.faq} />
-    <PriceWatch product_id={d.product_id} />
     <Sources urls={d.sources} />
     <Newsletter id="nl-article" />
     <AuthorBox author={author} />

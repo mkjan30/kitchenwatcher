@@ -68,6 +68,18 @@ for (const e of live) {
   }
 }
 
+// Amazon Associates Program Policies (April 14, 2026), Participation Requirements 2(b) and 6(t): Amazon prices, star ratings
+// and customer reviews may only be shown through Amazon's own API or links. Checks each rendered sentence and table cell.
+function amazonPolicyHits(html) {
+  const text = html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<\/(p|li|td|th|tr|h\d|dt|dd|div|summary|figcaption|aside|section)>/g, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&#36;/g, '$');
+  return text.split(/\n+|(?<=[.!?]["”)]?)\s+(?=[A-Z"“])/).map((s) => s.trim()).filter((s) =>
+    /amazon/i.test(s) && (/\$\s?\d/.test(s) || /amazon[^.]{0,60}\b(ratings?|stars?|reviews?|reviewers?|review summary|customers say)\b|\b(ratings?|stars?|reviews?) (on|at|from) amazon/i.test(s)));
+}
+
 // 2. Link graph + alt text on the built site.
 const pages = builtPages();
 if (!pages.length) {
@@ -81,6 +93,7 @@ if (!pages.length) {
   const outbound = new Map();
   for (const p of pages) {
     const html = readFileSync(p.file, 'utf8');
+    for (const hit of amazonPolicyHits(html)) fail(rel(p.file), `Amazon Associates policy (no Amazon prices, ratings or review content): "${hit.slice(0, 140)}"`);
     if (/\bTODO\b/.test(html)) fail(rel(p.file), 'placeholder TODO in built page');
     outbound.set(p.url, new Set([...html.matchAll(/href="([^"]+)"/g)].map((m) => norm(m[1])).filter(Boolean)));
     for (const img of html.match(/<img\b[^>]*>/g) ?? []) {

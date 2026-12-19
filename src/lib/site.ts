@@ -6,16 +6,15 @@ export const SITE = {
   url: 'https://kitchenwatcher.com',
   logo: '/logo.png', // TODO(human): placeholder "KW" mark; replace public/logo.png (512×512) and public/favicon.svg
   sameAs: [] as string[], // TODO(human): Pinterest, YouTube, Instagram, Reddit profile URLs
-  // Amazon Associates tracking ID. null until the account is approved: never send an unconfirmed tag,
-  // it could credit someone else's account. Set it (e.g. 'yourtag-20') after approval.
-  amazonTag: null as string | null,
+  // Amazon Associates store ID (US), confirmed in Associates Central 2026-12-20. AffiliateLink adds it to every Amazon link.
+  amazonTag: 'kitchenwatche-20' as string | null,
   // Pre-launch switch: false puts <meta name="robots" content="noindex"> on every page.
   // Flip to true once the placeholder copy is gone, then submit the sitemap and run ping:indexnow.
   indexable: true,
 };
 
 export const DISCLOSURE =
-  'Kitchen Watcher earns a commission when you buy through links on this page. It never changes what we recommend or how we rank it.';
+  'As an Amazon Associate I earn from qualifying purchases. Commissions never change what we recommend or how we rank it.';
 
 export type Product = {
   id: string;
