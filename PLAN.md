@@ -6,13 +6,13 @@ Launch: 2026-10-01 (soft, ~22 pages). Organic only. Built and run with Claude Co
 **Model change (2026-09-27):** no hands-on testing. Kitchen Watcher is research-based: independent lab data, manufacturer specs, owner reports and recalls, every source named. Recipes are paused (they need real cooking). Rules in CLAUDE.md.
 
 ## Positioning
-Gear reviews + price watch (core) · smart kitchen & kitchen safety (differentiator) · price-alert tool + weekly newsletter (moat) · appliance-specific recipes (paused: needs hands-on cooking).
+Gear reviews (core) · smart kitchen & kitchen safety (differentiator) · recall alerts + monthly newsletter (moat) · appliance-specific recipes (paused: needs hands-on cooking).
 
 | Pillar | Role | Revenue | Share yr 1 |
 |---|---|---|---|
 | Reviews / best / vs | Money pages | Affiliate | 40% |
 | Smart kitchen + safety | Differentiator, high AOV | Affiliate, later ads | 20% |
-| Deals + /watch/ tool | Retention, email | Affiliate, subs | 15% |
+| Recall alerts + deals | Retention, email | Affiliate, subs | 15% |
 | Recipes (paused) | Top of funnel → gear pages | Ads later, internal links | 0% until resumed |
 | Guides | Topical authority | Ads later | 5% |
 
@@ -20,7 +20,7 @@ Gear reviews + price watch (core) · smart kitchen & kitchen safety (differentia
 Target: **~1,000 published pages by 2027-03-27**, research-based (no hands-on testing; CLAUDE.md rules apply to every page).
 - **Ramp with gates, never skip a gate for a date:** month 1 ~60 pages → month 2 ~120 → then ~200/month **only if** GSC shows ≥60% of submitted pages indexed after 4 weeks, no manual action, no "Crawled – currently not indexed" spike (>30% of new pages). Miss → hold volume, improve/merge thin pages, re-check in 2 weeks.
 - **Stop immediately** on a manual action or a sitewide traffic drop >40% after a core/spam update; audit before resuming.
-- **Page-type mix** (research wins here): problems & error codes, recall checks, model-vs-model, how-to/cleaning/troubleshooting, spec explainers, buying guides by budget/household, safety explainers; research reviews ≤25%; `/watch/` price pages once price data exists (≥30 days).
+- **Page-type mix** (research wins here): problems & error codes, recall checks, model-vs-model, how-to/cleaning/troubleshooting, spec explainers, buying guides by budget/household, safety explainers; research reviews ≤25%.
 - **Anti-thin rules:** one search intent per page (no near-duplicates; merge instead), every page ≥3 cited primary/independent sources, a table with sourced numbers, FAQ from real search demand, linked from its hub.
 - **Production:** batch workflow (research → /seo-content-brief → sourced draft → adversarial source check → /seo-content → checks), ~25 pages/batch, drafts only; owner spot-checks ~10% before a batch is published. Build clusters deep one at a time.
 - **Cluster order:** air fryers + kitchen safety (deepen now) → coffee & espresso → small appliances (blenders, stand mixers, food processors, toasters, microwaves, pressure/rice cookers) → cookware & knives → smart kitchen & induction → clusters 7–11 below (owner approved "any other category that fits the domain", 2026-09-27; order by research score). Each new cluster starts with /research (products + topics) before any drafting.
@@ -39,7 +39,7 @@ Target: **~1,000 published pages by 2027-03-27**, research-based (no hands-on te
 11. Water & storage — water filter pitchers and under-sink filters, food storage, countertop ice makers.
 12. Brand questions (added 2026-12-11, owner-approved competitor plan Phase B) — /guides/ pages answering what people ask about brands we cover (warranty, where made, parts and service, model numbers), sourced from maker pages and CPSC. One intent per page; no overlap with category recall or error-code guides.
 
-Keyword volumes are approximate (Ahrefs Keywords Explorer not available on this account). Verify in Ahrefs/GKP before each brief. Target long-tail: "{model} review", "{a} vs {b}", "best X under $N", "{model} price history", "air fryer {dish} {model}", "{model} error code".
+Keyword volumes are approximate (Ahrefs Keywords Explorer not available on this account). Verify in Ahrefs/GKP before each brief. Target long-tail: "{model} review", "{a} vs {b}", "best X under $N", "{model} recall", "air fryer {dish} {model}", "{model} error code".
 
 ## Brief rules
 1. One primary keyword, 3–5 secondary, in frontmatter. Title ≤60 chars; year only on /best/ pages.
@@ -53,25 +53,28 @@ Keyword volumes are approximate (Ahrefs Keywords Explorer not available on this 
 |---|---|---|
 | Sep 27–30 | 22 | Home, About, Authors, How-we-research, Disclosure, Privacy, Contact; air-fryer hub + 6 reviews + 2 vs; safety hub + 3 reviews; 2 guides |
 | Oct | 12 | 4 reviews, 2 vs, 2 guides, smart-kitchen hub + 2 smart-oven reviews, first /deals/ |
-| Nov | 12 | Deals hub + tool V1 by Nov 10; 6 /watch/ pages; 3 smart-kitchen reviews; 2 sub-guides (under $100, for two) |
+| Nov | 12 | Deals hub + price tool (dropped 2026-12-20, never built); 3 smart-kitchen reviews; 2 sub-guides (under $100, for two) |
 | Dec | 5 | Gift guide, 2 induction explainers, energy-use data study (compiled from published measurements) |
 | After day 90 | 4–5/wk | 2 reviews, 1–2 guide/vs, 1 deals refresh; refresh every money page at 6 months |
 
 ## Monetization order (gates, not dates)
-1. Amazon Associates — day 1. Needs 3 qualifying sales in 180 days.
+1. Amazon Associates — joined 2026-12-20 (US). Needs 3 qualifying sales in 180 days, by ~2027-06-17.
 2. Impact / ShareASale / CJ / Awin brand programs — month 2, once 15 reviews live.
-3. Price-watch tool V1 (free, 3 watches) — by Nov 10.
-4. Tool Pro $3/mo or $24/yr — month 6, gate: 500 free users.
-5. Raptive Rise / Mediavine Journey — gate: ~10k sessions/mo. Skip AdSense.
-6. Newsletter sponsorship — gate: 2,000 subscribers.
+3. Recall alerts — free, no paid tier (safety information stays free). Earns indirectly: subscribers, return visits, links from other sites.
+4. Raptive Rise / Mediavine Journey — gate: ~10k sessions/mo. Skip AdSense.
+5. Newsletter sponsorship — gate: 2,000 subscribers.
 
-## Price-watch tool
-- V1: tracked products = products.json only. Daily capture via Amazon PA-API + 2–3 direct merchants (Worker cron). D1 `prices(product_id, merchant, price_cents, captured_at)`. `/watch/{slug}/`: 90-day line, all-time low, good-price/wait verdict vs median. Email alerts via Resend. Free tier 3 watches; separate newsletter opt-in checkbox.
-- V2 (Q1 2027, only if 500+ users): Stripe Pro tier, category watches, CSV export.
-- Every review embeds `<PriceWatch>`; drops auto-feed /deals/ and the newsletter.
+## Recall alerts (replaces the price-watch tool, decided 2026-12-20; not started)
+Why the change: Amazon Associates policy says a site "must not have price tracking and/or price alerting functionality" unless Amazon agrees. Don't bring back price tracking, price history or price alerts while we're in the program.
+- **V1, page + email:** one `/recalls/` page listing kitchen product recalls, newest first: product, models, hazard, remedy, date, link to the official notice and to our matching recall-check guide. A script checks the CPSC recall API daily and drafts new entries. A human confirms each one against the CPSC notice before it goes live.
+- **Email:** recall-only sign-up, kept separate from the monthly newsletter, through Buttondown (already in use, double opt-in). Claude drafts, owner sends. Send only when there's a new kitchen recall, never on a schedule.
+- **V2, only if 500+ subscribers:** choose categories or brands (e.g. only pressure cookers). Other countries follow the International expansion section.
+- **Rules:** quote the official notice for hazard and remedy, date every entry, never say "no recall exists", only "none found in CPSC's database on {date}". No affiliate links in recall emails or on `/recalls/`.
+- **Before building:** add `/recalls/` to the URL rules in CLAUDE.md and the new sign-up to the privacy page. CLAUDE.md still lists PriceWatch, `/watch/` and `workers/price-watch/`; clean those up at the same time.
+- Every recall-check guide links to the sign-up.
 
 ## Newsletter — monthly, first week of the month (changed from weekly 2026-10-09; the signup forms promise "about once a month")
-Pages published that month, new CPSC recalls for covered products, one sourced tip; price drops once price-watch has data. <400 words. Claude drafts from `content/newsletter/template.md` into `content/newsletter/YYYY-MM.md`; owner reviews and sends from Buttondown. Never auto-sent. Targets: 500 subs by Dec, 2,000 by Jun 2027.
+Pages published that month, new CPSC recalls for covered products, one sourced tip. No Amazon prices. <400 words. Claude drafts from `content/newsletter/template.md` into `content/newsletter/YYYY-MM.md`; owner reviews and sends from Buttondown. Never auto-sent. Targets: 500 subs by Dec, 2,000 by Jun 2027.
 
 ## SEO foundation (before first content page)
 Cloudflare DNS/HTTPS, single canonical host, sitemap, robots allowing AI crawlers, GSC + Bing verified, IndexNow, CWV budgets in CI, self-hosted fonts, no third-party scripts, JSON-LD per layout, /how-we-research/, named author with photo + sameAs, disclosure above first affiliate link, orphan-page build check. Off-site: Pinterest/YouTube/Reddit/Instagram profiles; one data study per quarter for links.
@@ -81,7 +84,7 @@ Cloudflare DNS/HTTPS, single canonical host, sitemap, robots allowing AI crawler
 |---|---|---|
 | Go live | 22 pages, CWV green, GSC verified, sources verified on every live page | Oct 1 |
 | Indexed | 50+ pages indexed, 10 in top 20 | end Mar 2027 |
-| Traction | 3k sessions/mo, 500 tool users | ~Jun 2027 |
+| Traction | 3k sessions/mo, 500 recall-alert subscribers | ~Jun 2027 |
 | Threshold | 10k sessions/mo, 2k subscribers | ~Sep 2027 |
 Miss a gate → extend the phase. Never skip a gate for a date.
 
@@ -109,16 +112,15 @@ Rules for every language:
 | Organic sessions/mo | 800 | 3,000 | 10,000 | 25,000 |
 | Affiliate clicks/mo | 300 | 1,500 | 5,000 | 12,000 |
 | Newsletter subs | 500 | 1,000 | 2,000 | 4,000 |
-| Tool users free/Pro | 200/0 | 500/0 | 1,200/60 | 2,500/150 |
+| Recall-alert subscribers | 200 | 500 | 1,200 | 2,500 |
 
 ## Weekly cadence (~15 h human)
-Mon GSC review + pick pages · Tue research + verify sources · Wed publish 2 · Thu newsletter + deals · Fri vs/guide + 5 outreach touches · Sat price refresh review · Monthly: refresh 5 oldest money pages, KPI table, decision memo.
+Mon GSC review + pick pages · Tue research + verify sources · Wed publish 2 · Thu newsletter + deals · Fri vs/guide + 5 outreach touches · Sat CPSC recall check + non-Amazon price refresh · Monthly: refresh 5 oldest money pages, KPI table, decision memo.
 
 ## Risks
-Sandbox 4–6 months (budget zero revenue to March) · reviews-system update (favors first-hand testing; we don't test, so lean on long-tail problems/recalls/vs where research wins) · Associates 180-day rule (Black Friday timing, alt networks by month 2) · AI Overviews summarize research pages (differentiate with price history + recall tracking) · scraping ToS (PA-API only) · burnout (cut to 3 pages/wk before cutting source verification).
+Sandbox 4–6 months (budget zero revenue to March) · reviews-system update (favors first-hand testing; we don't test, so lean on long-tail problems/recalls/vs where research wins) · Associates 180-day rule (Black Friday timing, alt networks by month 2) · AI Overviews summarize research pages (differentiate with recall tracking) · Amazon account closure (no Amazon prices, ratings or price tracking; lint enforces) · scraping ToS (no Amazon HTML) · burnout (cut to 3 pages/wk before cutting source verification).
 
 ## Open decisions
 - Second cluster: kitchen safety (recommended) vs smart ovens.
 - Buttondown vs Beehiiv.
-- /watch/ pages noindex until 30 days of data (recommended) or index from day 1.
 - Named author identity.
