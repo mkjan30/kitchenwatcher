@@ -87,6 +87,7 @@ import Newsletter from '../components/Newsletter.astro';
         <ul>{related.map((r) => <li><a href={urlFor(r)}>{r.data.title}</a></li>)}</ul>
       </section>
     )}
+    {path.includes('recall') && <p>For every kitchen recall in one place, newest first, see the <a href="/recalls/">kitchen product recall list</a>.</p>}
     <Faq faq={faq} />
     <Sources urls={d.sources} />
     <Newsletter id="nl-article" />

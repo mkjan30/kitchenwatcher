@@ -1,12 +1,12 @@
 # Kitchen Watcher — Claude Code operating rules
 
-kitchenwatcher.com. Research-based kitchen gear reviews + price watch. Organic-only. Launch 2026-10-01.
+kitchenwatcher.com. Research-based kitchen gear reviews + recall list. Organic-only. Launch 2026-10-01.
 We do NOT test products hands-on (decided 2026-09-27). Every claim is sourced; nothing implies first-hand use.
 Read PLAN.md once per session before doing anything. It is the source of truth for scope and order.
 
 ## Stack (do not swap without asking)
 - Astro 5, Content Collections, MDX. Zero client JS unless a component truly needs it.
-- Cloudflare Workers static assets (site, `wrangler.jsonc`), Workers + D1 + Cron (price-watch), R2 (original images).
+- Cloudflare Workers static assets (site, `wrangler.jsonc`), R2 (original images).
 - Resend (transactional), Buttondown (newsletter). Pagefind for site search.
 - No CMS, no WordPress, no Tailwind plugins beyond typography. Plain CSS variables are fine.
 - Deploy: push to `main`. Nothing else deploys.
@@ -15,15 +15,15 @@ Read PLAN.md once per session before doing anything. It is the source of truth f
 ```
 src/content/{reviews,best,vs,smart-kitchen,recipes,guides,tools,deals}/*.mdx
 src/content/config.ts        # zod schemas — enforce, never loosen
-src/components/              # ProductCard VerdictBox PriceWatch RecipeCard AuthorBox AffiliateLink
+src/components/              # ProductCard VerdictBox RecipeCard AuthorBox AffiliateLink
 src/layouts/                 # Review Guide Recipe Deals — each emits its JSON-LD
 data/products.json           # canonical product registry (id, name, brand, category, asin, merchants[], last_price_cents, tested_on)
 scripts/                     # new-post, lint-content, check-schema, refresh-prices, send-newsletter, ping-indexnow
-workers/price-watch/         # scraper, D1 schema, alert sender
+data/recalls.json            # CPSC recalls shown on /recalls/, each confirmed against its notice
 ```
 
 ## URL rules
-- `/reviews/{slug}/` `/best/{category}/` `/vs/{a}-vs-{b}/` `/smart-kitchen/{slug}/` `/deals/{yyyy-ww}/` `/watch/{product-slug}/` `/recipes/{appliance}/{slug}/` `/guides/{slug}/` `/tools/{slug}/` (calculators, approved 2026-12-11)
+- `/reviews/{slug}/` `/best/{category}/` `/vs/{a}-vs-{b}/` `/smart-kitchen/{slug}/` `/deals/{yyyy-ww}/` `/recipes/{appliance}/{slug}/` `/guides/{slug}/` `/tools/{slug}/` (calculators, approved 2026-12-11) `/recalls/` (one page, no affiliate links)
 - One folder deep. Trailing slash. Lowercase, hyphens. Never change a published slug; add a redirect in `_redirects` if unavoidable.
 
 ## Content rules (every page)
@@ -50,7 +50,8 @@ workers/price-watch/         # scraper, D1 schema, alert sender
 - /best/ → ItemList of ListItem (position, url, name), no Product nodes.
 - Recipe → Recipe (instructions, nutrition if known, video if present).
 - Guide → Article (+ FAQPage only if an FAQ block exists).
-- /deals/ and /watch/ → ItemList + Offer with priceValidUntil.
+- /recalls/ → CollectionPage + ItemList of ListItem.
+- /deals/ → ItemList + Offer with priceValidUntil.
 - Site-wide → Organization, WebSite+SearchAction, BreadcrumbList.
 - `npm run check:schema` validates every built page; fix before commit.
 

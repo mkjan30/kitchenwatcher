@@ -64,7 +64,7 @@ Keyword volumes are approximate (Ahrefs Keywords Explorer not available on this 
 4. Raptive Rise / Mediavine Journey — gate: ~10k sessions/mo. Skip AdSense.
 5. Newsletter sponsorship — gate: 2,000 subscribers.
 
-## Recall alerts (replaces the price-watch tool, decided 2026-12-20; not started)
+## Recall alerts (replaces the price-watch tool, decided 2026-12-20; /recalls/ live 2026-12-21)
 Why the change: Amazon Associates policy says a site "must not have price tracking and/or price alerting functionality" unless Amazon agrees. Don't bring back price tracking, price history or price alerts while we're in the program.
 - **V1, page + email:** one `/recalls/` page listing kitchen product recalls, newest first: product, models, hazard, remedy, date, link to the official notice and to our matching recall-check guide. A script checks the CPSC recall API daily and drafts new entries. A human confirms each one against the CPSC notice before it goes live.
 - **Email:** recall-only sign-up, kept separate from the monthly newsletter, through Buttondown (already in use, double opt-in). Claude drafts, owner sends. Send only when there's a new kitchen recall, never on a schedule.
@@ -72,6 +72,7 @@ Why the change: Amazon Associates policy says a site "must not have price tracki
 - **Rules:** quote the official notice for hazard and remedy, date every entry, never say "no recall exists", only "none found in CPSC's database on {date}". No affiliate links in recall emails or on `/recalls/`.
 - **Before building:** add `/recalls/` to the URL rules in CLAUDE.md and the new sign-up to the privacy page. CLAUDE.md still lists PriceWatch, `/watch/` and `workers/price-watch/`; clean those up at the same time.
 - Every recall-check guide links to the sign-up.
+- **Status 2026-12-21:** `/recalls/` is live: 37 recalls since 2025-01-01 in `data/recalls.json`. `npm run check:recalls` lists new CPSC kitchen recalls to add (run by hand for now). A recall-only email list needs Buttondown tags, a $9/month add-on, so the page uses the existing newsletter form until the owner decides.
 
 ## Newsletter — monthly, first week of the month (changed from weekly 2026-10-09; the signup forms promise "about once a month")
 Pages published that month, new CPSC recalls for covered products, one sourced tip. No Amazon prices. <400 words. Claude drafts from `content/newsletter/template.md` into `content/newsletter/YYYY-MM.md`; owner reviews and sends from Buttondown. Never auto-sent. Targets: 500 subs by Dec, 2,000 by Jun 2027.

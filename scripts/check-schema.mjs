@@ -108,10 +108,11 @@ for (const p of pages) {
   // Research site: we never mark up a first-hand Review or our own Rating (CLAUDE.md).
   if (types.has('Review') || types.has('Rating')) errors.push(`${where}: Review/Rating markup not allowed (no hands-on testing)`);
   if (p.url.startsWith('/best/')) want.push('ItemList');
+  if (p.url === '/recalls/') want.push('CollectionPage', 'ItemList');
   if (p.url.startsWith('/recipes/')) want.push('Recipe');
   if (/^\/(guides|vs|smart-kitchen)\//.test(p.url) && !isIndex) want.push('Article');
   if (p.url.startsWith('/tools/') && !isIndex) want.push('Article', 'WebApplication');
-  if (/^\/(deals|watch)\//.test(p.url)) want.push('ItemList', 'Offer');
+  if (/^\/deals\//.test(p.url)) want.push('ItemList', 'Offer');
   if (!p.url.startsWith('/404')) for (const t of want) if (!types.has(t)) errors.push(`${where}: missing ${t}`);
 }
 

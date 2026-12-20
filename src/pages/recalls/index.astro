@@ -1,0 +1,106 @@
+---
+// Kitchen recall list, newest first, from data/recalls.json. No affiliate links here (PLAN.md "Recall alerts").
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { abs, published, urlFor } from '../../lib/site';
+import data from '../../../data/recalls.json';
+
+const { checked, recalls } = data;
+const path = '/recalls/';
+const title = 'Kitchen Product Recalls: 2026 and 2025 List';
+const description = 'Every kitchen product recall we track from the CPSC, newest first: models to check, the hazard, how to get your refund or repair, and the official notice.';
+const day = (iso: string, month: 'long' | 'short' = 'long') => new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month, day: 'numeric', timeZone: 'UTC' });
+const id = (n: string) => `recall-${n}`;
+const years = [...new Set(recalls.map((r) => r.date.slice(0, 4)))];
+const guides = (await published('guides')).filter((g) => g.id.includes('recall'));
+const guideUrl = new Map(guides.map((g) => [g.id, urlFor(g)]));
+for (const r of recalls) if (r.guide && !guideUrl.has(r.guide)) throw new Error(`recalls.json ${r.number}: no live guide "${r.guide}"`);
+const latest = recalls[0];
+
+const ld = [{
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: abs(path),
+  dateModified: checked,
+  isPartOf: { '@id': abs('/#website') },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: recalls.length,
+    itemListElement: recalls.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${abs(path)}#${id(r.number)}`, name: `${r.name} recall` })),
+  },
+}];
+---
+
+<Base title={title} description={description} crumbs={[{ name: 'Recalls', path }]} ld={ld}>
+  <article>
+    <h1>Kitchen product recalls</h1>
+    <p class="dek">The newest kitchen recall on this list is {latest.name}, announced {day(latest.date)}. Below are {recalls.length} US kitchen product recalls since January 2025, newest first, with the models to check and what to do.</p>
+    <p class="meta">Last checked against the CPSC recall database on <time datetime={checked}>{day(checked)}</time></p>
+
+    <h2 id="list">All recalls at a glance</h2>
+    <table>
+      <thead><tr><th scope="col">Product</th><th scope="col">Type</th><th scope="col">Date</th><th scope="col">Remedy</th></tr></thead>
+      <tbody>
+        {recalls.map((r) => <tr><td><a href={`#${id(r.number)}`}>{r.name}</a></td><td>{r.category}</td><td>{day(r.date, 'short')}</td><td>{r.remedy}</td></tr>)}
+      </tbody>
+    </table>
+
+    <h2 id="check">How to check your product</h2>
+    <ol>
+      <li>Find the model number. It's usually on a label on the back or underside, not on the front.</li>
+      <li>Compare it with the "Check for" line below, then open the official notice. The notice has photos and the full list of models and serial numbers.</li>
+      <li>If yours matches, follow the "What to do" line. Contact the company named there, not the shop, unless the notice says otherwise.</li>
+    </ol>
+
+    {years.map((y) => (
+      <section aria-labelledby={`y${y}`}>
+        <h2 id={`y${y}`}>{y} kitchen recalls</h2>
+        {recalls.filter((r) => r.date.startsWith(y)).map((r) => (
+          <section class="recall" id={id(r.number)} aria-labelledby={`${id(r.number)}-h`}>
+            <h3 id={`${id(r.number)}-h`}>{r.name}</h3>
+            <p class="when"><time datetime={r.date}>{day(r.date)}</time> · Recall {r.number} · About {r.units} sold in the US</p>
+            <dl>
+              <dt>Check for</dt><dd>{r.identify}</dd>
+              <dt>Hazard</dt><dd>{r.hazard}</dd>
+              {r.reports && <><dt>Reports</dt><dd>{r.reports}</dd></>}
+              <dt>What to do</dt><dd>{r.action}</dd>
+              <dt>Contact</dt><dd>{r.contact}</dd>
+            </dl>
+            <details>
+              <summary>Read the CPSC wording</summary>
+              <blockquote cite={r.url}><p>{r.official_hazard}</p><p>{r.official_remedy}</p></blockquote>
+            </details>
+            <p class="links"><a href={r.url}>Official notice<span class="sr"> for {r.name}</span></a>{r.guide && <> · <a href={guideUrl.get(r.guide)}>Our guide<span class="sr"> to the {r.name} recall</span></a></>}</p>
+          </section>
+        ))}
+      </section>
+    ))}
+
+    <h2 id="guides">Recall checks by product type</h2>
+    <p>These guides go further back than 2025 and show how to check one kind of product, or one brand.</p>
+    <ul>{guides.map((g) => <li><a href={urlFor(g)}>{g.data.title}</a></li>)}</ul>
+
+    <h2 id="method">Where this list comes from</h2>
+    <p>Every entry comes from the recall database of the <a href="https://www.cpsc.gov/Recalls">U.S. Consumer Product Safety Commission</a> (CPSC). The unit counts and injury reports are the numbers in each notice on the day it was published, so later reports aren't included. We shorten the notices to make them quicker to read. If our summary and the notice ever differ, follow the notice.</p>
+    <p>The list covers small appliances, coffee gear, cookware, kitchen tools, ranges, refrigerators, and home smoke and carbon monoxide alarms. It leaves out food, outdoor grills, camping stoves, water bottles, faucets and children's step stools.</p>
+    <p>If your product isn't here, that only means we don't list a recall for it. Search the <a href="https://www.cpsc.gov/Recalls">CPSC database</a> by brand before you rely on that. You can report an unsafe product at <a href="https://www.saferproducts.gov/">SaferProducts.gov</a>. This page covers US recalls only, and we don't earn anything from its links.</p>
+
+    <Newsletter id="nl-recalls" />
+  </article>
+</Base>
+
+<style>
+  .recall { border-top: 1px solid var(--line); padding-block: 1.25rem; scroll-margin-top: 1rem; }
+  .recall h3 { margin: 0; }
+  .when { margin: 0.2rem 0 0.75rem; font-size: 0.875rem; color: var(--muted); }
+  dl { display: grid; grid-template-columns: 7rem 1fr; gap: 0.45rem 1rem; margin: 0; }
+  dt { font-weight: 700; font-size: 0.9rem; }
+  dd { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+  summary { min-height: 44px; display: inline-flex; align-items: center; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
+  blockquote { margin: 0 0 0.75rem; padding-left: 1rem; border-left: 2px solid var(--line); font-size: 0.95rem; color: var(--ink-2); }
+  blockquote p { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
+  .links { margin: 0; font-size: 0.95rem; font-weight: 600; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 480px) { dl { grid-template-columns: 1fr; gap: 0.1rem; } dd { margin-bottom: 0.6rem; } }
+</style>

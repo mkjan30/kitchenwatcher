@@ -13,6 +13,7 @@
     "new": "node scripts/new-post.mjs",
     "lint:content": "node scripts/lint-content.mjs",
     "check:schema": "node scripts/check-schema.mjs",
+    "check:recalls": "node scripts/check-recalls.mjs",
     "ping:indexnow": "node scripts/ping-indexnow.mjs",
     "ping:google": "node scripts/ping-google.mjs",
     "report": "node scripts/publish-report.mjs"
