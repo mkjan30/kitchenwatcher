@@ -23,7 +23,7 @@ Target: **~1,000 published pages by 2027-03-27**, research-based (no hands-on te
 - **Page-type mix** (research wins here): problems & error codes, recall checks, model-vs-model, how-to/cleaning/troubleshooting, spec explainers, buying guides by budget/household, safety explainers; research reviews ≤25%.
 - **Anti-thin rules:** one search intent per page (no near-duplicates; merge instead), every page ≥3 cited primary/independent sources, a table with sourced numbers, FAQ from real search demand, linked from its hub.
 - **Production:** batch workflow (research → /seo-content-brief → sourced draft → adversarial source check → /seo-content → checks), ~25 pages/batch, drafts only; owner spot-checks ~10% before a batch is published. Build clusters deep one at a time.
-- **Cluster order:** air fryers + kitchen safety (deepen now) → coffee & espresso → small appliances (blenders, stand mixers, food processors, toasters, microwaves, pressure/rice cookers) → cookware & knives → smart kitchen & induction → clusters 7–11 below (owner approved "any other category that fits the domain", 2026-09-27; order by research score). Each new cluster starts with /research (products + topics) before any drafting.
+- **Cluster order:** air fryers + kitchen safety (deepen now) → coffee & espresso → small appliances (blenders, stand mixers, food processors, toasters, microwaves, pressure/rice cookers) → cookware & knives → smart kitchen & induction → the Kitchen topic map areas 7–17 below (owner approved "any other category that fits the domain", 2026-09-27; order by research score). Each new cluster starts with /research (products + topics) before any drafting.
 
 ## Launch clusters
 1. **Air fryers** — /best/air-fryers/, 6 reviews, 2 vs, 1 guide at launch.
@@ -38,6 +38,30 @@ Target: **~1,000 published pages by 2027-03-27**, research-based (no hands-on te
 10. Major appliances — dishwashers, ranges, range hoods, refrigerators (recall- and error-code-heavy; research model fits).
 11. Water & storage — water filter pitchers and under-sink filters, food storage, countertop ice makers.
 12. Brand questions (added 2026-12-11, owner-approved competitor plan Phase B) — /guides/ pages answering what people ask about brands we cover (warranty, where made, parts and service, model numbers), sourced from maker pages and CPSC. One intent per page; no overlap with category recall or error-code guides.
+
+## Kitchen topic map (added 2026-12-21, owner-approved)
+The full list of kitchen areas the site will cover, in order, about 1,000 pages over 12–18 months. Every future batch comes from here. Owner asked for 10,000 articles; we agreed instead on about 1,000 sourced pages released behind the indexing gate, because mass-produced pages risk Google's scaled-content penalty and can't all get the human source check.
+
+**Gate between areas (never skip for a date):** start the next area only when ≥60% of submitted pages are indexed in GSC and the last area's pages are mostly indexed. Each area: /research first, then batches of 30–50 drafts, owner says publish. Areas 1–6 and 12 can still get pages; the gate applies to them too.
+
+**Page types that fit every area** (no hands-on testing needed): hub `/best/{category}/`, research reviews (≤25%), `/vs/` model pairs, buying guides (by budget, household size, kitchen size), problems and error codes, cleaning and care, "is it safe" and spec explainers, recall checks, cooking-time charts, calculators (`/tools/`).
+
+| # | Area | Covers | Est. pages | Status |
+|---|---|---|---|---|
+| 1–6 | Launch clusters above | Air fryers, safety, coffee and espresso, small appliances, cookware and knives, induction | ~300 | Live; smart ovens and plugs/sensors not started |
+| 7 | Kitchen tools & measurement | Thermometers, scales, vacuum sealers, mandolines, cutting boards, peelers, graters, can openers | ~70 | Next after the gate |
+| 8 | Drinks | Kettles, juicers, soda makers, milk frothers, tea makers, cold brew | ~60 | |
+| 9 | Specialty & outdoor cooking | Pizza ovens, griddles, sous vide, bread machines, dehydrators, slow cookers, waffle makers, grills and smokers | ~110 | |
+| 10 | Major appliances | Dishwashers, ranges and ovens, range hoods, refrigerators, freezers, garbage disposals | ~120 | Recall and error-code heavy |
+| 11 | Water & storage | Water filters, food storage containers, ice makers, freezer bags, pantry storage | ~60 | |
+| 12 | Brand questions | Warranty, where made, parts, model numbers for brands we cover | ~60 | Started (batch 13) |
+| 13 | Bakeware | Sheet pans, cake and loaf pans, baking dishes, silicone mats, Dutch ovens, pie dishes | ~50 | |
+| 14 | Cleaning & kitchen care | Cleaning each appliance and material, descaling, rust, stains, odors, dish soap and sponges, what goes in the dishwasher | ~80 | Guides only, few products |
+| 15 | Food safety & cooking basics | Safe temperatures, storage times, thawing, leftovers, cooking-time charts by appliance | ~60 | Sourced to USDA/FDA; charts in place of recipes |
+| 16 | Kitchen organization & small spaces | Racks, drawer organizers, compact appliances, dorm and RV kitchens | ~40 | |
+| 17 | Serveware & dinnerware | Dinnerware materials, glassware, flatware, lead and glaze safety | ~30 | Safety angle first |
+
+**Not in the map:** recipes (paused until someone can cook them; see CLAUDE.md). No page outside this map without adding its area here first.
 
 Keyword volumes are approximate (Ahrefs Keywords Explorer not available on this account). Verify in Ahrefs/GKP before each brief. Target long-tail: "{model} review", "{a} vs {b}", "best X under $N", "{model} recall", "air fryer {dish} {model}", "{model} error code".
 
