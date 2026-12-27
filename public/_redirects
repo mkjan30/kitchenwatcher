@@ -3,3 +3,15 @@
 /how-we-test/ /how-we-research/ 301
 /authors/editor/ /authors/maksud/ 301
 /sitemap.xml /sitemap-index.xml 301
+# 2026-12-28 merges: overlapping guides folded into one page each
+/guides/are-food-processor-parts-dishwasher-safe/ /guides/how-to-clean-a-food-processor/ 301
+/guides/food-processor-overheating/ /guides/food-processor-wont-turn-on/ 301
+/guides/how-to-slice-vegetables-in-a-food-processor/ /guides/food-processor-blades-explained/ 301
+/guides/are-stand-mixer-parts-dishwasher-safe/ /guides/how-to-clean-a-stand-mixer/ 301
+/guides/is-a-blender-jar-dishwasher-safe/ /guides/how-to-clean-a-blender/ 301
+/guides/how-to-clean-ninja-af101/ /guides/how-to-clean-an-air-fryer/ 301
+/guides/vinegar-vs-descaler-coffee-maker/ /guides/how-to-descale-a-coffee-maker/ 301
+/guides/toaster-wattage-explained/ /guides/toaster-settings-explained/ 301
+/guides/what-wattage-microwave-do-i-need/ /guides/what-size-microwave-do-i-need/ 301
+/guides/how-to-tell-if-a-knife-is-dull/ /guides/how-often-to-sharpen-knives/ 301
+/guides/breville-espresso-machine-repair/ /guides/breville-warranty/ 301
