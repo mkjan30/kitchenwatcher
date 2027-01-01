@@ -128,6 +128,7 @@ Rules for every language:
 - Adapt, don't just translate: products sold in that market, local voltage, units, currency and recalls. All CLAUDE.md sourcing rules apply.
 - Each country needs its own affiliate program sign-up; apply only once that market sends steady clicks.
 - Before step 2: add `/es/` to the URL rules in CLAUDE.md and the keywords to the cluster list above.
+- **Step 2 started 2027-01-02 by owner decision (start gate not met: ~18% indexed).** Spanish test pages, all drafts until the fluent reviewer signs off, each adapting one English guide: cómo apagar un fuego de grasa, fuego en la tostadora, qué extintor usar en la cocina, ¿son seguras las ollas de presión?, cuánta agua en la olla de presión, válvula flotante Instant Pot, códigos de error Instant Pot, mensaje Burn Instant Pot, batidora KitchenAid no enciende, pan atorado en la tostadora, licuadora huele a quemado, luces parpadeando licuadora Ninja, cómo limpiar una freidora de aire, cómo descalcificar una cafetera, retiros de licuadoras.
 
 ## KPIs (working targets; revise at month 3)
 | KPI | M3 | M6 | M9 | M12 |

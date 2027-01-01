@@ -1,13 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { human, iso } from '../lib/site';
+import { T, type Lang } from '../lib/i18n';
 
-interface Props { author: CollectionEntry<'authors'>; published: Date; updated: Date }
-const { author, published, updated } = Astro.props;
+interface Props { author: CollectionEntry<'authors'>; published: Date; updated: Date; lang?: Lang }
+const { author, published, updated, lang = 'en' } = Astro.props;
+const t = T[lang];
 const changed = iso(updated) !== iso(published);
 ---
 
 <p class="meta">
-  By <a href={`/authors/${author.id}/`}>{author.data.name}</a> · Published <time datetime={iso(published)}>{human(published)}</time>
-  {changed && <> · Updated <time datetime={iso(updated)}>{human(updated)}</time></>}
+  {t.by} <a href={`/authors/${author.id}/`}>{author.data.name}</a> · {t.published} <time datetime={iso(published)}>{human(published, t.locale)}</time>
+  {changed && <> · {t.updated} <time datetime={iso(updated)}>{human(updated, t.locale)}</time></>}
 </p>

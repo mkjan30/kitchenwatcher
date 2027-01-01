@@ -1,15 +1,16 @@
 ---
 // "On this page" jump list from the page's H2s. Only shown when there are enough sections to need it.
 import type { MarkdownHeading } from 'astro';
+import { T, type Lang } from '../lib/i18n';
 
-interface Props { headings?: MarkdownHeading[]; extra?: { slug: string; text: string }[] }
-const { headings = [], extra = [] } = Astro.props;
+interface Props { headings?: MarkdownHeading[]; extra?: { slug: string; text: string }[]; lang?: Lang }
+const { headings = [], extra = [], lang = 'en' } = Astro.props;
 const items = [...headings.filter((h) => h.depth === 2), ...extra];
 ---
 
 {items.length >= 4 && (
-  <nav class="toc" aria-label="On this page">
-    <p class="toc-h">On this page</p>
+  <nav class="toc" aria-label={T[lang].onThisPage}>
+    <p class="toc-h">{T[lang].onThisPage}</p>
     <ol>{items.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
   </nav>
 )}

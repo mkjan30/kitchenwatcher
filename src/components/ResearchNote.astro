@@ -1,12 +1,19 @@
 ---
 // Disclosure at the top of every research page: we did not use the product ourselves.
-interface Props { subject: string }
-const { subject } = Astro.props;
+import type { Lang } from '../lib/i18n';
+interface Props { subject: string; lang?: Lang }
+const { subject, lang = 'en' } = Astro.props;
 ---
 
+{lang === 'es' ? (
+<aside class="research-note">
+  <strong>Cómo se hizo:</strong> no hemos usado {subject}. Esta página reúne mediciones de laboratorios independientes, especificaciones del fabricante, reportes de dueños y registros de retiros del mercado, y nombra la fuente de cada número. <a href="/how-we-research/">Cómo investigamos (en inglés)</a>.
+</aside>
+) : (
 <aside class="research-note">
   <strong>How this was made:</strong> we haven't used {subject} ourselves. This page brings together independent lab measurements, manufacturer specs, owner reports and recall records, and names the source of every number. <a href="/how-we-research/">How we research</a>.
 </aside>
+)}
 
 <style>
   .research-note { background: var(--tint); border-left: 4px solid var(--accent); padding: 0.8rem 1rem; margin-block: 1rem 1.5rem; font-size: 0.9rem; color: var(--ink-2); }

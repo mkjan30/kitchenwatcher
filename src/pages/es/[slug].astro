@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import Figure from '../../components/Figure.astro';
+import Layout from '../../layouts/Guide.astro';
+import { published } from '../../lib/site';
+
+// Spanish adaptations of English guides (collection `es`). Drafts build in `astro dev` only.
+export async function getStaticPaths() {
+  return (await published('es')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<Layout entry={entry} headings={headings}><Content components={{ AffiliateLink, Figure }} /></Layout>

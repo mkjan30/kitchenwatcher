@@ -108,6 +108,14 @@ const guides = defineCollection({
   schema: (c) => z.object({ ...base(c), ...guideFields }).strict().superRefine(gate(['sources', 'short_answer'])),
 });
 
+// Spanish adaptations of English guides, served at /es/{spanish-slug}/ (PLAN.md "International expansion", step 2).
+// translation_of links the English guide for hreflang both ways. A fluent reviewer checks every page before draft: false.
+const es = defineCollection({
+  loader: mdx('es'),
+  schema: (c) =>
+    z.object({ ...base(c), ...guideFields, translation_of: reference('guides') }).strict().superRefine(gate(['sources', 'short_answer'])),
+});
+
 const smartKitchen = defineCollection({
   loader: mdx('smart-kitchen'),
   schema: (c) => z.object({ ...base(c), ...guideFields }).strict().superRefine(gate(['sources'])),
@@ -176,6 +184,8 @@ const authors = defineCollection({
         photo: image().optional(),
         photo_alt: z.string().min(1).optional(),
         same_as: z.array(z.string().url()),
+        // Spanish bio for /es/ pages (plain text). Falls back to the English body when missing.
+        bio_es: z.string().min(1).optional(),
       })
       .strict(),
 });
@@ -187,6 +197,7 @@ export const collections = {
   'smart-kitchen': smartKitchen,
   recipes,
   guides,
+  es,
   tools,
   deals,
   authors,

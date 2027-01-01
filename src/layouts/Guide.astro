@@ -14,13 +14,21 @@ import type { MarkdownHeading } from 'astro';
 import Sources from '../components/Sources.astro';
 import { published } from '../lib/site';
 import { abs, articleLd, authorOf, categoryCrumb, faqLd, getProduct, hubCrumb, iso, reviewFor, urlFor } from '../lib/site';
+import { T } from '../lib/i18n';
 
-type Entry = CollectionEntry<'guides' | 'smart-kitchen' | 'vs' | 'best'>;
+type Entry = CollectionEntry<'guides' | 'smart-kitchen' | 'vs' | 'best' | 'es'>;
 interface Props { entry: Entry; headings?: MarkdownHeading[] }
 const { entry, headings } = Astro.props;
 const d = entry.data;
 const author = await authorOf(d.author);
 const path = urlFor(entry);
+const lang = entry.collection === 'es' ? 'es' : 'en';
+const t = T[lang];
+// hreflang both ways (PLAN.md): an English guide links its published Spanish version and vice versa; x-default is English.
+const enPath = entry.collection === 'es' ? `/guides/${entry.data.translation_of.id}/` : path;
+const esEntry = entry.collection === 'es' ? entry : entry.collection === 'guides' ? (await published('es')).find((x) => x.data.translation_of.id === entry.id) : undefined;
+const alternates = esEntry ? [{ hreflang: 'en', href: enPath }, { hreflang: 'es', href: urlFor(esEntry) }, { hreflang: 'x-default', href: enPath }] : [];
+const switchTo = esEntry ? (lang === 'es' ? { href: enPath, lang: 'en' } : { href: urlFor(esEntry), lang: 'es' }) : undefined;
 
 // Only products with a published review make the list, in the order of the hub's products[].
 const ranked =
@@ -53,33 +61,34 @@ const ld: object[] =
           name: x.product.name,
         })),
       }]
-    : [articleLd(entry, author, path)];
+    : [articleLd(entry, author, path, lang)];
 ld.push(...faqLd(faq));
-const tocExtra = faq?.length ? [{ slug: 'faq', text: 'Frequently asked questions' }] : [];
+const tocExtra = faq?.length ? [{ slug: 'faq', text: t.faq }] : [];
 
 const productRef = 'product_id' in d ? d.product_id : entry.collection === 'vs' ? entry.data.products[0] : undefined;
 const hub = 'hub' in d ? d.hub : undefined;
-const crumbs = [...(entry.collection === 'best' ? [] : productRef ? [hubCrumb(productRef)] : hub ? [categoryCrumb(hub)] : []), { name: d.title, path }];
+const crumbs = [...(entry.collection === 'best' || lang === 'es' ? [] : productRef ? [hubCrumb(productRef)] : hub ? [categoryCrumb(hub)] : []), { name: d.title, path }];
 import Newsletter from '../components/Newsletter.astro';
 ---
 
-<Base title={d.title} description={d.description} crumbs={crumbs} ld={ld} disclose ogImage={d.hero?.src}>
+<Base title={d.title} description={d.description} crumbs={crumbs} ld={ld} disclose ogImage={d.hero?.src} lang={lang} alternates={alternates}>
   <article>
     <h1>{d.title}</h1>
     <p class="dek">{d.description}</p>
-    <PageMeta author={author} published={d.published} updated={d.updated} />
+    <PageMeta author={author} published={d.published} updated={d.updated} lang={lang} />
+    {switchTo && <p class="lang-switch"><a href={switchTo.href} hreflang={switchTo.lang} lang={switchTo.lang}>{t.switchTo}</a></p>}
     {'short_answer' in d && d.short_answer && (
       <aside class="short-answer" aria-labelledby="short-answer-h">
-        <p class="short-answer-label" id="short-answer-h">Short answer</p>
+        <p class="short-answer-label" id="short-answer-h">{t.shortAnswer}</p>
         <p>{d.short_answer}</p>
       </aside>
     )}
-    <ResearchNote subject={entry.collection === 'best' ? 'the products on this list' : entry.collection === 'vs' ? 'either product' : productRef ? `the ${getProduct(productRef).name}` : 'the products discussed here'} />
+    <ResearchNote lang={lang} subject={lang === 'es' ? (productRef ? `el ${getProduct(productRef).name}` : 'los productos de los que hablamos aquí') : entry.collection === 'best' ? 'the products on this list' : entry.collection === 'vs' ? 'either product' : productRef ? `the ${getProduct(productRef).name}` : 'the products discussed here'} />
     {d.hero && d.hero_alt && <HeroFigure src={d.hero} alt={d.hero_alt} credit={d.hero_credit} creditUrl={d.hero_credit_url} license={d.hero_license} licenseUrl={d.hero_license_url} caption={d.hero_caption} />}
     {ranked.length > 0 && (
       <section>{ranked.map((x, i) => <ProductCard product_id={x.product.id} rank={i + 1} level={2} />)}</section>
     )}
-    <Toc headings={headings} extra={tocExtra} />
+    <Toc headings={headings} extra={tocExtra} lang={lang} />
     <slot />
     {related.length > 0 && (
       <section class="related" aria-labelledby="related-h">
@@ -87,15 +96,16 @@ import Newsletter from '../components/Newsletter.astro';
         <ul>{related.map((r) => <li><a href={urlFor(r)}>{r.data.title}</a></li>)}</ul>
       </section>
     )}
-    {path.includes('recall') && <p>For every kitchen recall in one place, newest first, see the <a href="/recalls/">kitchen product recall list</a>.</p>}
-    <Faq faq={faq} />
-    <Sources urls={d.sources} />
-    <Newsletter id="nl-article" />
-    <AuthorBox author={author} />
+    {(path.includes('recall') || ('translation_of' in d && d.translation_of.id.includes('recall'))) && <p>{t.recalls} <a href="/recalls/">{t.recallsLink}</a>.</p>}
+    <Faq faq={faq} lang={lang} />
+    <Sources urls={d.sources} lang={lang} />
+    {lang === 'en' && <Newsletter id="nl-article" />}
+    <AuthorBox author={author} lang={lang} />
   </article>
 </Base>
 
 <style>
+  .lang-switch { margin: 0.25rem 0 0; font-size: 0.9rem; font-family: var(--sans); }
   .short-answer { border: 2px solid var(--accent); border-radius: var(--radius); padding: 0.9rem 1.1rem; margin-block: 1.25rem 0.5rem; background: var(--accent-soft); }
   .short-answer p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
   .short-answer .short-answer-label { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }

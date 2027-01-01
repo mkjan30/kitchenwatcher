@@ -9,14 +9,15 @@ const yaml = require('js-yaml');
 const { compile } = await import(ROOT + '/node_modules/@mdx-js/mdx/index.js');
 
 const HANDS_ON = /\b(I|we) (tested|measured|timed|cooked|baked|fried|brewed|pulled a shot|used it|tried it|unboxed|owned)\b|\bin (my|our) (kitchen|testing|tests|lab)\b|\bafter (\d+|a few|two|three|several) (days|weeks|months) of (use|using|testing)\b|\bour (test results|testing showed|tests showed)\b/i;
+const HANDS_ON_ES = /(^|[^\p{L}])(probé|probamos|medí|medimos|cronometré|cociné|usé (el|la|este|esta)|lo usé)(?![\p{L}])|\ben (mi|nuestra) cocina\b|\bdespu[ée]s de (\d+|unos|unas|dos|tres|varias|varios) (d[ií]as|semanas|meses) de uso\b|\bnuestras pruebas\b/iu;
 const ALLOWED = ['tool', 'short_answer', 'title', 'description', 'author', 'published', 'updated', 'primary_keyword', 'secondary_keywords', 'draft',
   'hero', 'hero_alt', 'hero_credit', 'hero_credit_url', 'hero_license', 'hero_license_url', 'hero_caption',
-  'sources', 'brief', 'faq', 'product_id', 'hub', 'pros', 'cons', 'verdict', 'category', 'products'];
+  'sources', 'brief', 'faq', 'product_id', 'hub', 'translation_of', 'pros', 'cons', 'verdict', 'category', 'products'];
 const GENERIC_H2 = /^## (What owners report|Who should buy it.*|Related|Recalls|Alternatives|Price|Specs and price|Price and availability|What independent tests found|Specs, measurements and price|Specs and measurements)\s*$/gm;
 
 // Linkable = static pages + every content page + URLs queued as batch-N in content/queue.md.
-const LINKABLE = new Set(['/', '/how-we-research/', '/about/', '/affiliate-disclosure/', '/contact/', '/privacy/', '/authors/maksud/']);
-for (const d of ['reviews', 'best', 'vs', 'guides', 'smart-kitchen', 'tools']) {
+const LINKABLE = new Set(['/', '/how-we-research/', '/about/', '/affiliate-disclosure/', '/contact/', '/privacy/', '/authors/maksud/', '/recalls/', '/guides/', '/reviews/', '/vs/', '/tools/', '/search/']);
+for (const d of ['reviews', 'best', 'vs', 'guides', 'smart-kitchen', 'tools', 'es']) {
   if (!existsSync(`${CONTENT}/${d}`)) continue;
   for (const f of readdirSync(`${CONTENT}/${d}`).filter((x) => x.endsWith('.mdx'))) {
     const slug = f.replace(/\.mdx$/, '');
@@ -34,6 +35,7 @@ for (const f of process.argv.slice(2)) {
   const fail = (x) => out.push('FAIL ' + x);
   const warn = (x) => out.push('warn ' + x);
   let fm = {};
+  const HO = /\/content\/es\//.test(f) || f.startsWith('src/content/es/') ? HANDS_ON_ES : HANDS_ON;
   try { fm = yaml.load(m[1]); } catch (e) { fail('YAML: ' + e.message); }
   const body = src.slice(m ? m[0].length : 0);
   for (const k of Object.keys(fm)) if (!ALLOWED.includes(k)) fail(`unknown frontmatter key: ${k}`);
@@ -51,12 +53,12 @@ for (const f of process.argv.slice(2)) {
       if (!x.q || !x.a || Object.keys(x).some((k) => !['q', 'a'].includes(k))) fail('faq entries need only q and a');
       const w = String(x.a).split(/\s+/).length;
       if (w < 25 || w > 90) warn(`faq answer ${w} words: ${String(x.q).slice(0, 50)}`);
-      const hh = String(x.a).match(HANDS_ON);
+      const hh = String(x.a).match(HO);
       if (hh) fail(`hands-on phrasing in faq: ${hh[0]}`);
     }
   }
   if (/MEASURE/.test(src)) fail('MEASURE marker still present');
-  const h = src.match(HANDS_ON);
+  const h = src.match(HO);
   if (h) fail(`hands-on phrasing: "${h[0]}"`);
   if (/\/recipes\//.test(body)) fail('links to /recipes/ (paused)');
   if (/how-we-test/.test(src)) fail('links /how-we-test/ (now /how-we-research/)');
