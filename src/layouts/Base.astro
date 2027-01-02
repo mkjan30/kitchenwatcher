@@ -2,7 +2,8 @@
 // Site shell. Emits Organization, WebSite+SearchAction, BreadcrumbList, plus any page nodes in `ld`.
 import serifUrl from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
 import sansUrl from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
-import { SITE, DISCLOSURE, NAV_GROUPS, abs, humanize, published } from '../lib/site';
+import { SITE, NAV_GROUPS, abs, humanize, published } from '../lib/site';
+import { T, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -12,8 +13,11 @@ interface Props {
   disclose?: boolean; // page carries affiliate links → disclosure above content
   ogImage?: string;
   noindex?: boolean;
+  lang?: Lang;
+  alternates?: { hreflang: string; href: string }[]; // hreflang links, this page included, plus x-default
 }
-const { title, description, crumbs = [], ld = [], disclose = false, ogImage, noindex = false } = Astro.props;
+const { title, description, crumbs = [], ld = [], disclose = false, ogImage, noindex = false, lang = 'en', alternates = [] } = Astro.props;
+const t = T[lang];
 const canonical = abs(Astro.url.pathname);
 
 const graph = [
@@ -42,7 +46,7 @@ const graph = [
     itemListElement: [{ name: 'Home', path: '/' }, ...crumbs].map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: c.name,
+      name: i === 0 ? t.home : c.name,
       item: abs(c.path),
     })),
   },
@@ -62,13 +66,14 @@ const navGroups = NAV_GROUPS.map((g, i) => ({
 import Newsletter from '../components/Newsletter.astro';
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={abs(a.href)} />)}
     {(noindex || !SITE.indexable) && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
@@ -102,7 +107,7 @@ import Newsletter from '../components/Newsletter.astro';
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVXXJ2TD"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <header class="site">
       <div class="wrap masthead">
         <a class="wordmark" href="/" aria-label={`${SITE.name} home`}>{SITE.name}</a>
@@ -146,13 +151,13 @@ import Newsletter from '../components/Newsletter.astro';
     {
       crumbs.length > 0 && (
         <nav class="crumbs wrap" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href="/">{t.home}</a>
           {crumbs.map((c, i) => (i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>))}
         </nav>
       )
     }
     <main id="main" class="wrap" data-pagefind-body>
-      {disclose && <p class="disclosure">{DISCLOSURE} <a href="/affiliate-disclosure/">How we make money</a></p>}
+      {disclose && <p class="disclosure">{t.disclosure} <a href="/affiliate-disclosure/">{t.money}</a></p>}
       <slot />
     </main>
     <footer class="site">

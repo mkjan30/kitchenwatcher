@@ -2,19 +2,21 @@
 import { render, type CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 
-interface Props { author: CollectionEntry<'authors'> }
-const { author } = Astro.props;
+import { T, type Lang } from '../lib/i18n';
+interface Props { author: CollectionEntry<'authors'>; lang?: Lang }
+const { author, lang = 'en' } = Astro.props;
+const bioEs = lang === 'es' ? author.data.bio_es : undefined;
 const { Content } = await render(author);
 const initials = author.data.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
 ---
 
-<aside class="author" aria-label="About the author">
+<aside class="author" aria-label={T[lang].aboutAuthor}>
   {author.data.photo && author.data.photo_alt
     ? <Picture src={author.data.photo} alt={author.data.photo_alt} width={72} height={72} densities={[1, 2]} formats={['avif', 'webp']} />
     : <span class="initials" aria-hidden="true">{initials}</span>}
   <div>
     <p class="who"><a href={`/authors/${author.id}/`}>{author.data.name}</a><span>{author.data.job_title}</span></p>
-    <div class="bio"><Content /></div>
+    <div class="bio">{bioEs ? <p>{bioEs}</p> : <Content />}</div>
   </div>
 </aside>
 

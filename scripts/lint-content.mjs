@@ -31,6 +31,8 @@ const affiliateRe = new RegExp(
 );
 
 const HANDS_ON = /\b(I|we) (tested|measured|timed|cooked|baked|fried|used it|tried it|unboxed|owned)\b|\bin (my|our) (kitchen|testing|tests|lab)\b|\bafter (\d+|a few|two|three|several) (days|weeks|months) of (use|using|testing)\b|\bour (test results|testing showed|tests showed)\b/i;
+// Spanish pages (/es/): the same rule, in Spanish.
+const HANDS_ON_ES = /(^|[^\p{L}])(probé|probamos|medí|medimos|cronometré|cociné|usé (el|la|este|esta)|lo usé)(?![\p{L}])|\ben (mi|nuestra) cocina\b|\bdespu[ée]s de (\d+|unos|unas|dos|tres|varias|varios) (d[ií]as|semanas|meses) de uso\b|\bnuestras pruebas\b/iu;
 
 const internalLinks = (body) =>
   new Set([...body.matchAll(/\]\((\/[^)\s#]*)|href=["'{`]+(\/[^"'}`\s#]*)/g)].map((m) => m[1] ?? m[2]));
@@ -57,10 +59,10 @@ for (const e of live) {
   const sa = typeof e.data.short_answer === 'string' ? e.data.short_answer : '';
   if (sa && sa.split(/\s+/).length > 55) fail(where, `short_answer is ${sa.split(/\s+/).length} words (max 55)`);
   if (HANDS_ON.test(sa)) fail(where, `short_answer implies hands-on use: "${sa.match(HANDS_ON)[0]}"`);
-  const handsOn = e.body.match(HANDS_ON);
+  const handsOn = e.body.match(e.collection === 'es' ? HANDS_ON_ES : HANDS_ON);
   if (handsOn) fail(where, `implies hands-on use: "${handsOn[0]}"`);
   if (links.length < 3) fail(where, `${links.length} internal links in body, need ≥3`);
-  if (['reviews', 'guides', 'tools'].includes(e.collection) && !/^\|[\s:|-]+\|\s*$/m.test(e.body) && !/<table/i.test(e.body)) {
+  if (['reviews', 'guides', 'es', 'tools'].includes(e.collection) && !/^\|[\s:|-]+\|\s*$/m.test(e.body) && !/<table/i.test(e.body)) {
     fail(where, 'no measurement table');
   }
   if (e.collection === 'recipes' && !live.some((r) => r.collection === 'reviews' && r.data.product_id === e.data.product_id)) {

@@ -24,6 +24,7 @@ data/recalls.json            # CPSC recalls shown on /recalls/, each confirmed a
 
 ## URL rules
 - `/reviews/{slug}/` `/best/{category}/` `/vs/{a}-vs-{b}/` `/smart-kitchen/{slug}/` `/deals/{yyyy-ww}/` `/recipes/{appliance}/{slug}/` `/guides/{slug}/` `/tools/{slug}/` (calculators, approved 2026-12-11) `/recalls/` (one page, no affiliate links)
+- Spanish test (owner started 2027-01-02, gate overridden): `/es/{spanish-slug}/`, collection `src/content/es/`, each page a Spanish adaptation of one English guide (`translation_of`), hreflang both ways + x-default. ASCII slug (no accents or ñ). Never switch language by IP or browser setting. Every `/es/` page stays `draft: true` until a fluent Spanish reviewer has checked it (owner override 2027-01-02: 11 pages published unreviewed; fire-safety and recall pages stay drafts until reviewed; a reviewer still checks the 11 when found); Spanish UI strings live in `src/lib/i18n.ts` and need the same check.
 - One folder deep. Trailing slash. Lowercase, hyphens. Never change a published slug; add a redirect in `_redirects` if unavoidable.
 
 ## Content rules (every page)

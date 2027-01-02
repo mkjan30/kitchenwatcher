@@ -1,11 +1,12 @@
 ---
-interface Props { faq?: { q: string; a: string }[] }
-const { faq = [] } = Astro.props;
+import { T, type Lang } from '../lib/i18n';
+interface Props { faq?: { q: string; a: string }[]; lang?: Lang }
+const { faq = [], lang = 'en' } = Astro.props;
 ---
 
 {faq.length > 0 && (
   <section class="faq" aria-labelledby="faq">
-    <h2 id="faq">Frequently asked questions</h2>
+    <h2 id="faq">{T[lang].faq}</h2>
     {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
   </section>
 )}

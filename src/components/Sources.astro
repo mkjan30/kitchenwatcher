@@ -1,8 +1,9 @@
 ---
 import { SITE } from '../lib/site';
+import { T, type Lang } from '../lib/i18n';
 // "Sources" list at the end of research pages, from frontmatter sources[].
-interface Props { urls?: string[] }
-const { urls = [] } = Astro.props;
+interface Props { urls?: string[]; lang?: Lang }
+const { urls = [], lang = 'en' } = Astro.props;
 // Amazon requires our store ID on every link to an Amazon product page, citations included.
 const link = (u: string) => {
   const url = new URL(u);
@@ -18,7 +19,7 @@ const label = (u: string) => {
 
 {urls.length > 0 && (
   <section class="sources" aria-labelledby="sources-h">
-    <h2 id="sources-h">Sources</h2>
+    <h2 id="sources-h">{T[lang].sources}</h2>
     <ol>{urls.map((u) => <li><a {...link(u)}>{label(u)}</a></li>)}</ol>
   </section>
 )}

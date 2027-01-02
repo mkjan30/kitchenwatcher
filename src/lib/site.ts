@@ -50,7 +50,7 @@ export const NAV_GROUPS: { name: string; categories: string[] }[] = [
 ];
 export const humanize = (slug: string) => slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, ' ');
 export const iso = (d: Date) => d.toISOString().slice(0, 10);
-export const human = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+export const human = (d: Date, locale = 'en-US') => d.toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 export const faqLd = (faq?: { q: string; a: string }[]) =>
   faq?.length ? [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
 export const usd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
@@ -99,8 +99,9 @@ export const urlFor = (e: CollectionEntry<Exclude<CollectionKey, 'authors'>>): s
 export const categoryCrumb = (c: string) => ({ name: `Best ${c.replace(/-/g, ' ')}`, path: `/best/${c}/` });
 export const hubCrumb = (productId: string) => categoryCrumb(getProduct(productId).category);
 
-export const articleLd = (e: { data: { title: string; description: string; published: Date; updated: Date; hero?: { src: string } } }, author: CollectionEntry<'authors'>, path: string) => ({
+export const articleLd = (e: { data: { title: string; description: string; published: Date; updated: Date; hero?: { src: string } } }, author: CollectionEntry<'authors'>, path: string, lang = 'en') => ({
   '@type': 'Article',
+  inLanguage: lang,
   headline: e.data.title,
   description: e.data.description,
   datePublished: iso(e.data.published),
