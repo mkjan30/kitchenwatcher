@@ -1,10 +1,14 @@
 {
-  // Static site on Cloudflare Workers static assets. No Worker script: every request is a file in dist/.
+  // Static site on Cloudflare Workers static assets. worker/index.js runs only on /guides/* (Spanish suggestion line);
+  // every other request is a file in dist/.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kitchenwatcher",
   "compatibility_date": "2026-09-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/guides/*"],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   }
