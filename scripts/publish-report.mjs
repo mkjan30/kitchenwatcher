@@ -35,7 +35,11 @@ const rows = pages.map((e) => {
     .replace(/<[^>]+>/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#*_>`]/g, ' ');
   const words = prose.split(/\s+/).filter((w) => /[a-z0-9]/i.test(w));
   const sentences = prose.split(/[.!?]+\s/).filter((s) => s.trim().split(/\s+/).length > 2).length || 1;
-  const flesch = Math.round(206.835 - 1.015 * (words.length / sentences) - 84.6 * (words.reduce((a, w) => a + syl(w), 0) / words.length));
+  // Spanish pages: Szigriszt-Pazos (Spanish Flesch; 55-65 normal, 65-80 easy). English Flesch under-scores Spanish.
+  // ponytail: syllables = vowel groups, undercounts hiatus slightly; fine for spotting outliers.
+  const flesch = e.collection === 'es'
+    ? Math.round(206.835 - 62.3 * (words.reduce((a, w) => a + ((w.toLowerCase().match(/[aeiouáéíóúü]+/g) || [1]).length), 0) / words.length) - words.length / sentences)
+    : Math.round(206.835 - 1.015 * (words.length / sentences) - 84.6 * (words.reduce((a, w) => a + syl(w), 0) / words.length));
   const faq = (fm.match(/^  - q: /gm) || []).length;
   const title = get('title');
   const pk = get('primary_keyword').toLowerCase();
@@ -68,7 +72,7 @@ const rows = pages.map((e) => {
 });
 
 const cols = ['url', 'words', 'title', 'desc', 'kwTitle', 'kw100', 'h2', 'faq', 'links', 'sources', 'images', 'flesch', 'asl', 'schema', 'live'];
-const head = ['Page', 'Words', 'Title chars', 'Desc chars', 'KW in title', 'KW in first 100', 'H2s', 'FAQs', 'Internal links', 'Sources', 'Images', 'Flesch', 'Avg sentence', 'Schema', 'Status'];
+const head = ['Page', 'Words', 'Title chars', 'Desc chars', 'KW in title', 'KW in first 100', 'H2s', 'FAQs', 'Internal links', 'Sources', 'Images', 'Flesch (es: Szigriszt)', 'Avg sentence', 'Schema', 'Status'];
 console.log(`| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|`);
 for (const r of rows) console.log(`| ${cols.map((c) => r[c]).join(' | ')} |`);
 const n = rows.length || 1;
