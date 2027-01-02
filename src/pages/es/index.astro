@@ -1,0 +1,30 @@
+---
+// /es/: list of the live Spanish guides. Each is an adaptation of one English guide (collection `es`).
+import Base from '../../layouts/Base.astro';
+import { published, urlFor } from '../../lib/site';
+
+const items = (await published('es')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'es'));
+const title = 'Guías de cocina en español: fallas, limpieza y seguridad';
+const description = 'Guías en español sobre ollas de presión, licuadoras, tostadoras y más, con la fuente de cada dato: manuales de fabricantes y agencias de seguridad.';
+---
+
+<Base title={title} description={description} crumbs={[{ name: 'En español', path: '/es/' }]} lang="es">
+  <article class="section-index">
+    <h1>Guías en español</h1>
+    <p class="dek">{description} Son adaptaciones de nuestras guías en inglés y están pensadas para productos que se venden en EE. UU.</p>
+    <ul>
+      {items.map((e) => (
+        <li><a href={urlFor(e)}>{e.data.title}</a><span>{e.data.description}</span></li>
+      ))}
+    </ul>
+    <p class="note">¿Buscas otra cosa? Todas las demás guías están en inglés: <a href="/guides/" hreflang="en" lang="en">All guides</a>.</p>
+  </article>
+</Base>
+
+<style>
+  .note { color: var(--muted); font-size: 0.9rem; }
+  .section-index ul { list-style: none; padding: 0; margin: 0 0 2rem; }
+  .section-index li { padding: 0.75rem 0; border-top: 1px solid var(--rule, #e5e5e5); }
+  .section-index li a { font-weight: 600; }
+  .section-index li span { display: block; color: var(--ink-2); font-size: 0.92rem; margin-top: 0.2rem; }
+</style>

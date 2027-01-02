@@ -67,7 +67,7 @@ const tocExtra = faq?.length ? [{ slug: 'faq', text: t.faq }] : [];
 
 const productRef = 'product_id' in d ? d.product_id : entry.collection === 'vs' ? entry.data.products[0] : undefined;
 const hub = 'hub' in d ? d.hub : undefined;
-const crumbs = [...(entry.collection === 'best' || lang === 'es' ? [] : productRef ? [hubCrumb(productRef)] : hub ? [categoryCrumb(hub)] : []), { name: d.title, path }];
+const crumbs = [...(lang === 'es' ? [{ name: 'En español', path: '/es/' }] : entry.collection === 'best' ? [] : productRef ? [hubCrumb(productRef)] : hub ? [categoryCrumb(hub)] : []), { name: d.title, path }];
 import Newsletter from '../components/Newsletter.astro';
 ---
 
